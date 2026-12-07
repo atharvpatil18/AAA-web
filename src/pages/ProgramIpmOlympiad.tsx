@@ -43,7 +43,7 @@ export default function ProgramIpmOlympiad() {
     "provider": {
       "@type": "EducationalOrganization",
       "name": "Arnav Abacus Academy",
-      "url": "https://aaa-web-b0h.pages.dev/"
+      "url": "https://arnavabacusacademy-web.vercel.app/"
     },
     "educationalCredentialAwarded": "Competitive Mathematics Certificate of Excellence",
     "audience": {
@@ -60,19 +60,19 @@ export default function ProgramIpmOlympiad() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://aaa-web-b0h.pages.dev/"
+        "item": "https://arnavabacusacademy-web.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Programs",
-        "item": "https://aaa-web-b0h.pages.dev/programs"
+        "item": "https://arnavabacusacademy-web.vercel.app/programs"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "IPM & Olympiad Mathematics",
-        "item": "https://aaa-web-b0h.pages.dev/programs/ipm-olympiad"
+        "item": "https://arnavabacusacademy-web.vercel.app/programs/ipm-olympiad"
       }
     ]
   };

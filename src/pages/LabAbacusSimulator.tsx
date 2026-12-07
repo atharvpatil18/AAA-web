@@ -42,19 +42,19 @@ export default function LabAbacusSimulator() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://aaa-web-b0h.pages.dev/"
+        "item": "https://arnavabacusacademy-web.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Interactive Labs",
-        "item": "https://aaa-web-b0h.pages.dev/abacus-simulator"
+        "item": "https://arnavabacusacademy-web.vercel.app/abacus-simulator"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Soroban Abacus Simulator",
-        "item": "https://aaa-web-b0h.pages.dev/abacus-simulator"
+        "item": "https://arnavabacusacademy-web.vercel.app/abacus-simulator"
       }
     ]
   };
@@ -69,7 +69,7 @@ export default function LabAbacusSimulator() {
     "provider": {
       "@type": "EducationalOrganization",
       "name": "Arnav Abacus Academy",
-      "url": "https://aaa-web-b0h.pages.dev"
+      "url": "https://arnavabacusacademy-web.vercel.app"
     }
   };
 
