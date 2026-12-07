@@ -122,7 +122,7 @@ export default function NewsEvents() {
         isNlcResultsDeclared ? t("nlc2026Detail4Declared") : t("nlc2026Detail4Expected")
       ],
       colorTheme: "gold",
-      imageUrl: "/nlc_2026_banner.png"
+      imageUrl: "/nlc_2026_news_banner.jpg"
     },
     {
       id: "news-1",
@@ -377,11 +377,11 @@ export default function NewsEvents() {
 
                             {/* Optional Image block */}
                             {item.imageUrl && (
-                              <div className="w-full lg:w-80 shrink-0 min-w-0 aspect-[16/9] lg:aspect-auto lg:h-52 border-4 border-vibrant-dark rounded-[24px] overflow-hidden bg-white shadow-[4px_4px_0_0_#1A2E35] flex items-center justify-center">
+                              <div className={`w-full lg:w-80 shrink-0 min-w-0 aspect-[16/9] lg:aspect-auto lg:h-52 border-4 border-vibrant-dark rounded-[24px] overflow-hidden shadow-[4px_4px_0_0_#1A2E35] flex items-center justify-center ${item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId ? "bg-[#0B2545]" : "bg-white"}`}>
                                 <img 
                                   src={item.imageUrl} 
                                   alt={item.title} 
-                                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-200"
+                                  className={`w-full h-full hover:scale-105 transition-transform duration-200 ${item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId ? "object-contain" : "object-cover"}`}
                                 />
                               </div>
                             )}
