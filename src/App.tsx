@@ -61,13 +61,15 @@ function LegacyHashRedirector() {
   return null;
 }
 
-// Scroll restorer child to reset window scroll position on route switches
+// Scroll restorer child to reset window scroll position on route switches (preserving anchor hashes)
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return null;
 }

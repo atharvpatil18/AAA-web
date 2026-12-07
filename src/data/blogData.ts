@@ -535,6 +535,8 @@ Children flourish when they receive encouragement for their courage and consiste
 | **Official Center** | **Arnav Abacus Academy, Wakad, Pune** (Offline Exam Center for all 56 participating AAA students) |
 | **Student Cohort** | **56 Participating Champions across 15 Developmental Levels** |
 | **Official Portal** | [https://abacus-vedicmaths.com/nlc-2026/](https://abacus-vedicmaths.com/nlc-2026/) |
+| **AAA Event & Result Status** | [Check Live Event Update & Result Status](/news#news-nlc-2026) |
+| **AAA Champions Honor Roll** | [View Showcase & Honor Roll](/showcase#championship-2026-honor-roll) |
 
 [CLAIM_FREE_DEMO_BUTTON]
 

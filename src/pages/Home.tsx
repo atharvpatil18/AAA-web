@@ -50,7 +50,8 @@ import {
   ShieldCheck,
   Calendar
 } from "lucide-react";
-import { trackDemoClick, trackWhatsAppClick, trackCounsellingBook } from "../lib/analytics";
+import { trackDemoClick, trackWhatsAppClick, trackCounsellingBook, trackChampionshipEngagement } from "../lib/analytics";
+import { NATIONAL_CHAMPIONSHIP_2026, hasVerifiedChampionshipResults } from "../data/championship2026Data";
 
 export default function Home() {
   const { language, t } = useLanguage();
@@ -227,6 +228,39 @@ export default function Home() {
       <div className="px-4 md:px-8">
         <TrustBar />
       </div>
+
+      {/* Non-intrusive National Championship 2026 Announcement Strip (Pre-Results & Post-Results States) */}
+      <section aria-label="National Championship 2026 Update" className="pt-4 px-4 md:px-8 max-w-7xl mx-auto">
+        {(() => {
+          const isDeclared = hasVerifiedChampionshipResults();
+          return (
+            <div className="bg-[#FFF9E6] border-2 border-amber-300 rounded-2xl px-4 py-3 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
+              <div className="flex items-start sm:items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-amber-400/30 border border-amber-400/50 flex items-center justify-center shrink-0">
+                  <Trophy className="w-4 h-4 text-amber-700" />
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-slate-800 leading-snug">
+                  {isDeclared ? t("nlc2026HomeBannerDeclared") : t("nlc2026HomeBannerExpected")}
+                </p>
+              </div>
+              <Link
+                to={NATIONAL_CHAMPIONSHIP_2026.newsPath}
+                onClick={() =>
+                  trackChampionshipEngagement({
+                    action: "banner_click",
+                    source: "home_announcement_strip",
+                    resultsStatus: NATIONAL_CHAMPIONSHIP_2026.resultsStatus,
+                  })
+                }
+                className="shrink-0 inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-full transition-colors"
+              >
+                <span>{t("nlc2026HomeBannerCta")}</span>
+                <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+              </Link>
+            </div>
+          );
+        })()}
+      </section>
 
       {/* Trust & Credibility Strip */}
       <section className="py-10 max-w-7xl mx-auto px-4 md:px-8">
