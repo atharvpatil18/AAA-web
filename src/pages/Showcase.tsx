@@ -4,14 +4,16 @@
  */
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { ArrowRight, ShieldCheck, ChevronDown, ChevronUp, X, Heart, Share2, Check } from "lucide-react";
+import { Link, useSearchParams, useLocation } from "react-router-dom";
+import { ArrowRight, ShieldCheck, ChevronDown, ChevronUp, X, Heart, Share2, Check, Trophy, BookOpen, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { trackDemoClick, trackResultsPageView } from "../lib/analytics";
+import { trackDemoClick, trackResultsPageView, trackChampionshipEngagement } from "../lib/analytics";
 import { useLanguage } from "../lib/LanguageContext";
 import { getSuccessStories, fetchSuccessStoriesFromCloud, getCloudUrl } from "../lib/successStories";
 import type { SuccessStory } from "../lib/successStories";
 import { sanitizeHtml } from "../lib/securitySanitizer";
+import { NATIONAL_CHAMPIONSHIP_2026, hasVerifiedChampionshipResults } from "../data/championship2026Data";
+import ChampionshipHonorRollContent from "../components/ChampionshipHonorRollContent";
 
 /* ── Confetti helper (reused from PublicSuccessWall) ── */
 interface ConfettiParticle { id: number; x: number; y: number; color: string; angle: number; speed: number; size: number; opacity: number; }
@@ -66,6 +68,34 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
   const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>({});
   const [selectedItem, setSelectedItem] = useState<SuccessItem | null>(null);
   const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
+
+  // Deep-link anchor navigation (handles direct URL, News/Blog links, refresh, and lazy render delay)
+  useEffect(() => {
+    const targetId = (hash || window.location.hash).replace(/^#/, "");
+    if (!targetId) return;
+
+    let attempts = 0;
+    const maxAttempts = 10;
+    let timerId: number | undefined;
+
+    const tryScroll = () => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      attempts += 1;
+      if (attempts < maxAttempts) {
+        timerId = window.setTimeout(tryScroll, 80);
+      }
+    };
+
+    timerId = window.setTimeout(tryScroll, 50);
+    return () => {
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    };
+  }, [hash]);
 
   // Applaud state
   const [applaudCounts, setApplaudCounts] = useState<Record<string, number>>({});
@@ -493,6 +523,67 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
         </div>
       </section>
 
+
+      {/* 2. National Championship 2026 — Reusable Champions Honor Roll */}
+      <section
+        id={NATIONAL_CHAMPIONSHIP_2026.showcaseAnchorId}
+        aria-labelledby="nlc-2026-honor-roll-heading"
+        className="pt-10 pb-2 max-w-7xl mx-auto px-4 md:px-8 scroll-mt-24"
+      >
+        {(() => {
+          const isDeclared = hasVerifiedChampionshipResults();
+          return (
+            <div className="bg-[#FFFDF9] border-4 border-vibrant-dark rounded-[32px] shadow-[8px_8px_0_0_#1A2E35] p-6 md:p-8 space-y-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b-2 border-dashed border-vibrant-dark/15 pb-5">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[10px] font-black text-vibrant-gold bg-slate-900 border border-vibrant-gold/30 px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5">
+                      <Trophy className="w-3.5 h-3.5" />
+                      <span>{isDeclared ? t("nlc2026BadgeDeclared") : t("nlc2026BadgeExpected")}</span>
+                    </span>
+                    <span className="text-[10px] font-black text-vibrant-dark bg-[#FFF5CC] border border-vibrant-dark/20 px-3 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-vibrant-orange" />
+                      <span>{isDeclared ? t("nlc2026DateDeclared") : t("nlc2026DateExpected")}</span>
+                    </span>
+                  </div>
+                  <h2 id="nlc-2026-honor-roll-heading" className="font-display font-black text-2xl md:text-3xl text-vibrant-dark tracking-tight">
+                    {t("nlc2026HonorRollTitle")}
+                  </h2>
+                  <p className="text-xs md:text-sm text-gray-600 font-semibold max-w-3xl leading-relaxed">
+                    {t("nlc2026HonorRollSubtitle")}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    to={NATIONAL_CHAMPIONSHIP_2026.blogPath}
+                    onClick={() =>
+                      trackChampionshipEngagement({
+                        action: "blog_nav_click",
+                        source: "showcase_honor_roll",
+                        resultsStatus: NATIONAL_CHAMPIONSHIP_2026.resultsStatus,
+                      })
+                    }
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-900 text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-slate-800 transition-all"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 text-vibrant-gold" />
+                    <span>{t("nlc2026ReadBlogBtn")}</span>
+                  </Link>
+                  <Link
+                    to={NATIONAL_CHAMPIONSHIP_2026.newsPath}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-white text-vibrant-dark border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-vibrant-cream transition-all"
+                  >
+                    <span>{t("nlc2026HomeBannerCta")}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
+              </div>
+
+              <ChampionshipHonorRollContent layout="page" />
+            </div>
+          );
+        })()}
+      </section>
 
       {/* 3. Filter Navigation Tab Bar */}
       <section className="pt-12 pb-6 max-w-7xl mx-auto px-4 md:px-8 space-y-6">

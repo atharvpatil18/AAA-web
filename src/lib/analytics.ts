@@ -281,3 +281,22 @@ export const trackQuizCompletion = (scoreStatus: string, age: number, durationSe
     duration_bucket: durationSeconds < 60 ? "under_1m" : "over_1m",
   });
 };
+
+/**
+ * National Championship 2026 Engagement Tracking
+ * Strictly Zero-PII: Never transmits student names, parent contacts, or personal IDs.
+ */
+export const trackChampionshipEngagement = (params: {
+  action: "banner_click" | "results_modal_open" | "blog_nav_click" | "showcase_nav_click";
+  source: string;
+  resultsStatus: "expected" | "declared";
+}) => {
+  if (shouldThrottle(`nlc2026_${params.action}_${params.source}`, 1200)) return;
+
+  pushGtmEvent("championship_2026_engagement", {
+    event_action: params.action,
+    click_source: params.source,
+    results_status: params.resultsStatus,
+    championship_id: "nlc_2026",
+  });
+};
