@@ -1200,7 +1200,7 @@ export default function BlogPostDetail() {
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-slate-500">{t("blogShareArticle")}:</span>
               {(() => {
-                const liveBaseUrl = "https://aaa-web-b0h.pages.dev";
+                const liveBaseUrl = "https://arnavabacusacademy-web.vercel.app";
                 const shareUrl = `${liveBaseUrl}/blog/${displayPost.slug}`;
                 const shareText = `${displayPost.title}\n\nRead the official story at:\n${shareUrl}`;
 

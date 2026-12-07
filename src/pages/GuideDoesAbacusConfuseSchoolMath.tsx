@@ -43,9 +43,9 @@ export default function GuideDoesAbacusConfuseSchoolMath() {
     "publisher": {
       "@type": "EducationalOrganization",
       "name": "Arnav Abacus Academy",
-      "url": "https://aaa-web-b0h.pages.dev/"
+      "url": "https://arnavabacusacademy-web.vercel.app/"
     },
-    "mainEntityOfPage": "https://aaa-web-b0h.pages.dev/parent-guides/does-abacus-confuse-school-math"
+    "mainEntityOfPage": "https://arnavabacusacademy-web.vercel.app/parent-guides/does-abacus-confuse-school-math"
   };
 
   const breadcrumbSchema = {
@@ -56,19 +56,19 @@ export default function GuideDoesAbacusConfuseSchoolMath() {
         "@type": "ListItem",
         "position": 1,
         "name": t("navHome"),
-        "item": "https://aaa-web-b0h.pages.dev/"
+        "item": "https://arnavabacusacademy-web.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": t("g2BreadcrumbParent"),
-        "item": "https://aaa-web-b0h.pages.dev/parent-guides"
+        "item": "https://arnavabacusacademy-web.vercel.app/parent-guides"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": t("g2BreadcrumbCurrent"),
-        "item": "https://aaa-web-b0h.pages.dev/parent-guides/does-abacus-confuse-school-math"
+        "item": "https://arnavabacusacademy-web.vercel.app/parent-guides/does-abacus-confuse-school-math"
       }
     ]
   };

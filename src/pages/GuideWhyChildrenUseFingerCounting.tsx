@@ -42,9 +42,9 @@ export default function GuideWhyChildrenUseFingerCounting() {
     "publisher": {
       "@type": "EducationalOrganization",
       "name": "Arnav Abacus Academy",
-      "url": "https://aaa-web-b0h.pages.dev/"
+      "url": "https://arnavabacusacademy-web.vercel.app/"
     },
-    "mainEntityOfPage": "https://aaa-web-b0h.pages.dev/parent-guides/why-children-use-finger-counting"
+    "mainEntityOfPage": "https://arnavabacusacademy-web.vercel.app/parent-guides/why-children-use-finger-counting"
   };
 
   const breadcrumbSchema = {
@@ -55,19 +55,19 @@ export default function GuideWhyChildrenUseFingerCounting() {
         "@type": "ListItem",
         "position": 1,
         "name": t("navHome"),
-        "item": "https://aaa-web-b0h.pages.dev/"
+        "item": "https://arnavabacusacademy-web.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": t("g3BreadcrumbParent"),
-        "item": "https://aaa-web-b0h.pages.dev/parent-guides"
+        "item": "https://arnavabacusacademy-web.vercel.app/parent-guides"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": t("g3BreadcrumbCurrent"),
-        "item": "https://aaa-web-b0h.pages.dev/parent-guides/why-children-use-finger-counting"
+        "item": "https://arnavabacusacademy-web.vercel.app/parent-guides/why-children-use-finger-counting"
       }
     ]
   };

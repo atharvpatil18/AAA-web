@@ -40,7 +40,7 @@ export default function ProgramVedicMaths() {
     "provider": {
       "@type": "EducationalOrganization",
       "name": "Arnav Abacus Academy",
-      "url": "https://aaa-web-b0h.pages.dev/"
+      "url": "https://arnavabacusacademy-web.vercel.app/"
     },
     "educationalCredentialAwarded": "Vedic Mathematics Course Certificate",
     "audience": {
@@ -57,19 +57,19 @@ export default function ProgramVedicMaths() {
         "@type": "ListItem",
         "position": 1,
         "name": "Home",
-        "item": "https://aaa-web-b0h.pages.dev/"
+        "item": "https://arnavabacusacademy-web.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Programs",
-        "item": "https://aaa-web-b0h.pages.dev/programs"
+        "item": "https://arnavabacusacademy-web.vercel.app/programs"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Vedic Mathematics Program",
-        "item": "https://aaa-web-b0h.pages.dev/programs/vedic-maths"
+        "item": "https://arnavabacusacademy-web.vercel.app/programs/vedic-maths"
       }
     ]
   };
