@@ -63,11 +63,20 @@ function makeApprovedConfig(overrides: Partial<NationalChampionship2026Config> =
 
 console.log("=== AAA NATIONAL CHAMPIONSHIP 2026 PHASE 2A RECONCILIATION & DISCLOSURE SUITE ===");
 
-// Default pre-publication state
-assert.equal(hasVerifiedChampionshipResults(), false);
-assert.equal(getChampionshipDisclosureState(), "expected");
-assert.equal(NATIONAL_CHAMPIONSHIP_2026.resultsStatus, "expected");
-assert.equal(NATIONAL_CHAMPIONSHIP_2026.verifiedWinners.length, 0);
+// Default live Phase 2 state (8 Dec 2026: 2 verified National Champions, 56/56 reconciled)
+assert.equal(hasVerifiedChampionshipResults(), true);
+assert.equal(getChampionshipDisclosureState(), "declared_public_winners");
+assert.equal(NATIONAL_CHAMPIONSHIP_2026.resultsStatus, "declared");
+assert.equal(getPublishableChampionshipWinners().length, 2);
+
+// Pre-results ("expected") state still blocks publication
+assert.equal(
+  hasVerifiedChampionshipResults({
+    ...NATIONAL_CHAMPIONSHIP_2026,
+    resultsStatus: "expected",
+  }),
+  false
+);
 
 // 1. Identical student names (same name, level, track, different registrationRef -> ACCEPTED)
 const twinA = makeApprovedWinner({ id: "w-1", registrationRef: "NLC26-01", displayName: "Aarav Sharma", level: "SR-1", track: "Abacus" });
