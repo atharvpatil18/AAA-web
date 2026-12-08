@@ -90,8 +90,13 @@ export default function NewsEvents() {
     trackDemoClick("news_page_bottom_cta");
   };
 
-  // Auto-expand & scroll to event if deep-linked via hash (e.g., #news-2)
+  // Auto-expand & scroll to event if deep-linked via hash (e.g., #news-2); auto-open 56 scores modal if ?scores=all
   React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("scores") === "all" || params.get("student")) {
+      setExpandedEvents(prev => ({ ...prev, [NATIONAL_CHAMPIONSHIP_2026.anchorId]: true }));
+      setShowNlcResultsModal(true);
+    }
     const hash = window.location.hash;
     if (hash && hash.includes("#news-")) {
       const newsId = hash.split("#").pop();
