@@ -12,13 +12,15 @@
  * - declared_public_winners (Outcome C: verified winners > 0 with >= 1 consented public record)
  */
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   NATIONAL_CHAMPIONSHIP_2026,
   getChampionshipDisclosureState,
   getPublishableChampionshipWinners,
 } from "../data/championship2026Data";
 import { useLanguage } from "../lib/LanguageContext";
+import ShareButton from "./ShareButton";
 
 interface ChampionshipHonorRollContentProps {
   /** Use compact 2-col winner grid inside modals vs 3-col on Showcase */
@@ -29,8 +31,25 @@ export default function ChampionshipHonorRollContent({
   layout = "page",
 }: ChampionshipHonorRollContentProps) {
   const { t } = useLanguage();
-  const [showAllCohort, setShowAllCohort] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchParams] = useSearchParams();
+  const openScoresParam = searchParams.get("scores") === "all";
+  const initialStudentQuery = searchParams.get("student") || "";
+  const [showAllCohort, setShowAllCohort] = useState(openScoresParam || Boolean(initialStudentQuery));
+  const [activeTrackTab, setActiveTrackTab] = useState<"Abacus" | "Vedic Maths">("Abacus");
+  const [searchQuery, setSearchQuery] = useState(initialStudentQuery);
+
+  useEffect(() => {
+    if (openScoresParam || initialStudentQuery) {
+      setShowAllCohort(true);
+      if (initialStudentQuery) setSearchQuery(initialStudentQuery);
+      if (layout === "page") {
+        const timer = window.setTimeout(() => {
+          document.getElementById("nlc-2026-all-scores")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 180);
+        return () => window.clearTimeout(timer);
+      }
+    }
+  }, [openScoresParam, initialStudentQuery, layout]);
   const disclosureState = getChampionshipDisclosureState();
   const isDeclared = disclosureState !== "expected";
   const publishableWinners =
@@ -48,16 +67,18 @@ export default function ChampionshipHonorRollContent({
     : t("nlc2026WinnersAwaited");
 
   const cohortEntries = NATIONAL_CHAMPIONSHIP_2026.cohortResults || [];
+  const abacusEntries = cohortEntries.filter((e) => e.track === "Abacus");
+  const vedicEntries = cohortEntries.filter((e) => e.track === "Vedic Maths");
+  const activeTrackEntries = activeTrackTab === "Abacus" ? abacusEntries : vedicEntries;
   const filteredCohort = searchQuery.trim()
-    ? cohortEntries.filter((entry) => {
+    ? activeTrackEntries.filter((entry) => {
         const q = searchQuery.trim().toLowerCase();
         return (
           entry.name.toLowerCase().includes(q) ||
-          entry.level.toLowerCase().includes(q) ||
-          entry.track.toLowerCase().includes(q)
+          entry.level.toLowerCase().includes(q)
         );
       })
-    : cohortEntries;
+    : activeTrackEntries;
 
   return (
     <div className="space-y-5">
@@ -205,19 +226,31 @@ export default function ChampionshipHonorRollContent({
           )}
 
           {cohortEntries.length > 0 && (
-            <div className="pt-2 space-y-3">
+            <div id="nlc-2026-all-scores" className="pt-2 space-y-3 scroll-mt-24">
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setShowAllCohort((prev) => !prev)}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-900 text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-slate-800 transition-all cursor-pointer"
-                >
-                  <span>
-                    {showAllCohort
-                      ? `Hide All ${cohortEntries.length} Participant Scores`
-                      : `View All ${cohortEntries.length} Participant Scores (Sorted by Level, Marks & Timing)`}
-                  </span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllCohort((prev) => !prev)}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-900 text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-slate-800 transition-all cursor-pointer"
+                  >
+                    <span>
+                      {showAllCohort
+                        ? `Hide All ${cohortEntries.length} Participant Scores`
+                        : `View All ${cohortEntries.length} Participant Scores (Sorted by Level, Marks & Timing)`}
+                    </span>
+                  </button>
+                  <ShareButton
+                    title="National Level Abacus & Vedic Maths Championship 2026 — All 56 Scores"
+                    text="🏆 Congratulations to our National Champions & all 56 achievers of Arnav Abacus Academy, Wakad, Pune! National Level Abacus & Vedic Maths Championship 2026 Results are out (Arnav Nitin Patil & Manasvi Yogesh Bagul invited to IIT Delhi, with 37/56 scoring 100%). View all 56 participant scores:"
+                    url={
+                      searchQuery.trim()
+                        ? `/showcase?scores=all&student=${encodeURIComponent(searchQuery.trim())}#championship-2026-honor-roll`
+                        : "/showcase?scores=all#championship-2026-honor-roll"
+                    }
+                    size="sm"
+                  />
+                </div>
                 {showAllCohort && (
                   <input
                     type="search"
@@ -231,42 +264,72 @@ export default function ChampionshipHonorRollContent({
               </div>
 
               {showAllCohort && (
-                <div className="border-2 border-vibrant-dark rounded-2xl overflow-hidden bg-white">
-                  <div className="overflow-x-auto max-h-96 overflow-y-auto">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead className="bg-slate-900 text-white sticky top-0 z-10">
-                        <tr>
-                          <th className="py-2.5 px-3 font-black">#</th>
-                          <th className="py-2.5 px-3 font-black">Student Name</th>
-                          <th className="py-2.5 px-3 font-black">Track</th>
-                          <th className="py-2.5 px-3 font-black">Level</th>
-                          <th className="py-2.5 px-3 font-black">Marks</th>
-                          <th className="py-2.5 px-3 font-black">Timing</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-slate-200">
-                        {filteredCohort.map((row) => (
-                          <tr
-                            key={row.ref}
-                            className={row.isChampion ? "bg-amber-50/90 font-bold" : "hover:bg-slate-50"}
-                          >
-                            <td className="py-2 px-3 font-black text-vibrant-dark tabular-nums">{row.sr}</td>
-                            <td className="py-2 px-3 font-bold text-vibrant-dark">
-                              {row.name}
-                              {row.isChampion && (
-                                <span className="ml-2 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-vibrant-gold text-vibrant-dark border border-vibrant-dark">
-                                  National Champion
-                                </span>
-                              )}
-                            </td>
-                            <td className="py-2 px-3 text-gray-700 font-semibold">{row.track}</td>
-                            <td className="py-2 px-3 font-black text-teal-800">{row.level}</td>
-                            <td className="py-2 px-3 font-black text-vibrant-orange tabular-nums">{row.marks}</td>
-                            <td className="py-2 px-3 text-gray-600 font-semibold tabular-nums">{row.timing}</td>
+                <div className="space-y-3">
+                  {/* Track Tabs: Abacus (50 Students) vs Vedic Maths (6 Students) */}
+                  <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Championship Track Results">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTrackTab === "Abacus"}
+                      onClick={() => setActiveTrackTab("Abacus")}
+                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
+                        activeTrackTab === "Abacus"
+                          ? "bg-vibrant-orange text-white shadow-none"
+                          : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-amber-50"
+                      }`}
+                    >
+                      Abacus ({abacusEntries.length} Students)
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTrackTab === "Vedic Maths"}
+                      onClick={() => setActiveTrackTab("Vedic Maths")}
+                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
+                        activeTrackTab === "Vedic Maths"
+                          ? "bg-vibrant-teal text-white shadow-none"
+                          : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-teal-50"
+                      }`}
+                    >
+                      Vedic Maths ({vedicEntries.length} Students)
+                    </button>
+                  </div>
+
+                  <div className="border-2 border-vibrant-dark rounded-2xl overflow-hidden bg-white">
+                    <div className="overflow-x-auto max-h-96 overflow-y-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead className="bg-slate-900 text-white sticky top-0 z-10">
+                          <tr>
+                            <th className="py-2.5 px-3 font-black">#</th>
+                            <th className="py-2.5 px-3 font-black">Student Name</th>
+                            <th className="py-2.5 px-3 font-black">Level</th>
+                            <th className="py-2.5 px-3 font-black">Marks</th>
+                            <th className="py-2.5 px-3 font-black">Timing (mm:ss)</th>
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200">
+                          {filteredCohort.map((row) => (
+                            <tr
+                              key={row.ref}
+                              className={row.isChampion ? "bg-amber-50/90 font-bold" : "hover:bg-slate-50"}
+                            >
+                              <td className="py-2 px-3 font-black text-vibrant-dark tabular-nums">{row.sr}</td>
+                              <td className="py-2 px-3 font-bold text-vibrant-dark">
+                                {row.name}
+                                {row.isChampion && (
+                                  <span className="ml-2 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-vibrant-gold text-vibrant-dark border border-vibrant-dark">
+                                    National Champion
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2 px-3 font-black text-teal-800">{row.level}</td>
+                              <td className="py-2 px-3 font-black text-vibrant-orange tabular-nums">{row.marks}</td>
+                              <td className="py-2 px-3 text-gray-600 font-semibold tabular-nums">{row.timing}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               )}
