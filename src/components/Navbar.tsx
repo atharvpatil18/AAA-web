@@ -140,6 +140,8 @@ export default function Navbar() {
     { name: t("navBlog"), path: "/blog" },
     { name: t("navMeetFounder"), path: "/mentor" },
     { name: t("navTeacherFranchise"), path: "/teacher-franchise" },
+    { name: t("navChampionshipNews"), path: "/news" },
+    { name: t("navBrochurePdf"), path: "/brochure" },
     { name: t("navFaqs"), path: "/faqs" },
     { name: t("navContactWakad"), path: "/contact" },
   ];
