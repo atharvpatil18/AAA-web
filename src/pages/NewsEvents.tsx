@@ -487,7 +487,11 @@ export default function NewsEvents() {
 
                     <ShareButton
                       title={item.title}
-                      text={item.summary}
+                      text={
+                        item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId && isNlcResultsDeclared
+                          ? "🏆 Congratulations to our National Champions & all 56 achievers of Arnav Abacus Academy, Wakad, Pune! National Level Abacus & Vedic Maths Championship 2026 Results are out: Arnav Nitin Patil (Double National Champion — Abacus SR-3 & Vedic Math JVM-1) and Manasvi Yogesh Bagul (National Champion — Abacus SR-2) invited to IIT Delhi (22 Dec 2026), with 37/56 scoring 100%! Check the official AAA Honor Roll:"
+                          : item.summary
+                      }
                       url={`/news#${item.id}`}
                       size="sm"
                     />
