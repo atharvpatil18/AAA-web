@@ -18,6 +18,7 @@ const LeadForm = React.lazy(() => import("../components/LeadForm"));
 const InteractiveAbacus = React.lazy(() => import("../components/InteractiveAbacus"));
 const VedicMathDemo = React.lazy(() => import("../components/VedicMathDemo"));
 import DemoBookingModal from "../components/DemoBookingModal";
+import ChampionVideoModal from "../components/ChampionVideoModal";
 
 import { useLanguage } from "../lib/LanguageContext";
 import { PROGRAMS } from "../data";
@@ -48,10 +49,16 @@ import {
   Activity,
   Smile,
   ShieldCheck,
-  Calendar
+  Calendar,
+  Play
 } from "lucide-react";
 import { trackDemoClick, trackWhatsAppClick, trackCounsellingBook, trackChampionshipEngagement } from "../lib/analytics";
-import { NATIONAL_CHAMPIONSHIP_2026, hasVerifiedChampionshipResults } from "../data/championship2026Data";
+import {
+  ChampionshipWinner,
+  NATIONAL_CHAMPIONSHIP_2026,
+  getPublishableChampionshipWinners,
+  hasVerifiedChampionshipResults,
+} from "../data/championship2026Data";
 
 export default function Home() {
   const { language, t } = useLanguage();
@@ -61,6 +68,9 @@ export default function Home() {
   const [showQuizWidget, setShowQuizWidget] = useState(false);
   const [isCounsellingModalOpen, setIsCounsellingModalOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [activeChampionVideo, setActiveChampionVideo] = useState<ChampionshipWinner | null>(null);
+  const featuredVideoWinner =
+    getPublishableChampionshipWinners().find((w) => Boolean(w.videoUrl)) ?? null;
 
   const handleOpenCounselling = (source: string) => {
     trackCounsellingBook({
@@ -243,20 +253,35 @@ export default function Home() {
                   {isDeclared ? t("nlc2026HomeBannerDeclared") : t("nlc2026HomeBannerExpected")}
                 </p>
               </div>
-              <Link
-                to={NATIONAL_CHAMPIONSHIP_2026.newsPath}
-                onClick={() =>
-                  trackChampionshipEngagement({
-                    action: "banner_click",
-                    source: "home_announcement_strip",
-                    resultsStatus: NATIONAL_CHAMPIONSHIP_2026.resultsStatus,
-                  })
-                }
-                className="shrink-0 inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-full transition-colors"
-              >
-                <span>{t("nlc2026HomeBannerCta")}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                {featuredVideoWinner && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackDemoClick("home_announcement_watch_video");
+                      setActiveChampionVideo(featuredVideoWinner);
+                    }}
+                    className="inline-flex items-center gap-1.5 bg-teal-700 hover:bg-teal-800 text-white font-bold text-xs px-4 py-2 rounded-full border border-teal-900 shadow-xs transition-colors cursor-pointer"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-current" />
+                    <span>Watch Champion Video</span>
+                  </button>
+                )}
+                <Link
+                  to={NATIONAL_CHAMPIONSHIP_2026.newsPath}
+                  onClick={() =>
+                    trackChampionshipEngagement({
+                      action: "banner_click",
+                      source: "home_announcement_strip",
+                      resultsStatus: NATIONAL_CHAMPIONSHIP_2026.resultsStatus,
+                    })
+                  }
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-full transition-colors"
+                >
+                  <span>{t("nlc2026HomeBannerCta")}</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                </Link>
+              </div>
             </div>
           );
         })()}
@@ -723,9 +748,69 @@ export default function Home() {
             </p>
           </div>
 
-          <React.Suspense fallback={<div className="h-64 bg-white rounded-3xl animate-pulse" />}>
-            <TestimonialCarousel />
-          </React.Suspense>
+          <div className={featuredVideoWinner ? "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" : ""}>
+            {featuredVideoWinner && (
+              <div className="lg:col-span-5 bg-white border-2 border-slate-900 rounded-3xl p-6 shadow-[4px_4px_0_0_#0f172a] space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-amber-300 text-slate-900 border border-slate-900">
+                    {featuredVideoWinner.awardTitle}
+                  </span>
+                  <span className="text-[10px] font-black uppercase tracking-wider text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full">
+                    Verified Student Story
+                  </span>
+                </div>
+
+                <div>
+                  <h3 className="font-display font-black text-xl text-slate-900">
+                    {featuredVideoWinner.displayName}
+                  </h3>
+                  {featuredVideoWinner.achievementDetails && featuredVideoWinner.achievementDetails.length > 0 && (
+                    <ul className="mt-2 space-y-1">
+                      {featuredVideoWinner.achievementDetails.map((detail, idx) => (
+                        <li
+                          key={idx}
+                          className="text-xs font-bold text-slate-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5"
+                        >
+                          {detail}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {featuredVideoWinner.videoQuote && (
+                  <blockquote className="text-xs sm:text-sm text-slate-700 font-semibold italic leading-relaxed bg-slate-50 border-l-4 border-teal-600 px-3.5 py-2.5 rounded-r-xl">
+                    &ldquo;{featuredVideoWinner.videoQuote}&rdquo;
+                  </blockquote>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackDemoClick("home_testimonials_watch_video");
+                    setActiveChampionVideo(featuredVideoWinner);
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-black uppercase tracking-wider border-2 border-slate-900 shadow-[2px_2px_0_0_#0f172a] transition-all cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-current shrink-0" />
+                  <span>Watch Student Video Testimonial</span>
+                </button>
+
+                {featuredVideoWinner.videoConsentNote && (
+                  <p className="text-[11px] font-bold text-slate-500 flex items-start gap-1.5">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                    <span>{featuredVideoWinner.videoConsentNote}</span>
+                  </p>
+                )}
+              </div>
+            )}
+
+            <div className={featuredVideoWinner ? "lg:col-span-7" : ""}>
+              <React.Suspense fallback={<div className="h-64 bg-white rounded-3xl animate-pulse" />}>
+                <TestimonialCarousel />
+              </React.Suspense>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -876,6 +961,12 @@ export default function Home() {
         isOpen={isCounsellingModalOpen}
         onClose={() => setIsCounsellingModalOpen(false)}
         source="home_counselling_cta"
+      />
+
+      {/* Shared Reusable Student Video Testimonial Modal */}
+      <ChampionVideoModal
+        winner={activeChampionVideo}
+        onClose={() => setActiveChampionVideo(null)}
       />
 
     </div>
