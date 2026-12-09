@@ -70,15 +70,48 @@ export default function ChampionshipHonorRollContent({
   const abacusEntries = cohortEntries.filter((e) => e.track === "Abacus");
   const vedicEntries = cohortEntries.filter((e) => e.track === "Vedic Maths");
   const activeTrackEntries = activeTrackTab === "Abacus" ? abacusEntries : vedicEntries;
+
+  const enrichedTrackEntries = (() => {
+    const levelCounts = new Map<string, number>();
+    const levelGroupIndex = new Map<string, number>();
+    let nonChampionGroupCounter = 0;
+
+    return activeTrackEntries.map((entry) => {
+      const nextSeq = (levelCounts.get(entry.level) ?? 0) + 1;
+      levelCounts.set(entry.level, nextSeq);
+
+      if (entry.isChampion) {
+        return {
+          ...entry,
+          levelSeq: nextSeq,
+          levelGroupIdx: -1,
+          isLevelStart: false,
+        };
+      }
+
+      const isLevelStart = !levelGroupIndex.has(entry.level);
+      if (isLevelStart) {
+        levelGroupIndex.set(entry.level, nonChampionGroupCounter++);
+      }
+
+      return {
+        ...entry,
+        levelSeq: nextSeq,
+        levelGroupIdx: levelGroupIndex.get(entry.level) ?? 0,
+        isLevelStart,
+      };
+    });
+  })();
+
   const filteredCohort = searchQuery.trim()
-    ? activeTrackEntries.filter((entry) => {
+    ? enrichedTrackEntries.filter((entry) => {
         const q = searchQuery.trim().toLowerCase();
         return (
           entry.name.toLowerCase().includes(q) ||
           entry.level.toLowerCase().includes(q)
         );
       })
-    : activeTrackEntries;
+    : enrichedTrackEntries;
 
   return (
     <div className="space-y-5">
@@ -125,8 +158,13 @@ export default function ChampionshipHonorRollContent({
               </div>
 
               <div className="pt-2 border-t border-amber-200/80 space-y-2">
-                <div className="text-[11px] font-black uppercase tracking-wider text-amber-900">
-                  🎯 Cohort Accuracy Highlights (56 Exam Entries)
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-black uppercase tracking-wider text-amber-900">
+                    🎯 Cohort Accuracy Highlights (56 Exam Entries)
+                  </span>
+                  <span className="text-[10.5px] font-black px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-vibrant-dark">
+                    ⏱️ 45 Min Allotted • Abacus: 100 Qs | Vedic: 50 Qs
+                  </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div className="bg-white border border-amber-200 rounded-xl px-2.5 py-2 text-center">
@@ -265,34 +303,39 @@ export default function ChampionshipHonorRollContent({
 
               {showAllCohort && (
                 <div className="space-y-3">
-                  {/* Track Tabs: Abacus (50 Students) vs Vedic Maths (6 Students) */}
-                  <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Championship Track Results">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTrackTab === "Abacus"}
-                      onClick={() => setActiveTrackTab("Abacus")}
-                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
-                        activeTrackTab === "Abacus"
-                          ? "bg-vibrant-orange text-white shadow-none"
-                          : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-amber-50"
-                      }`}
-                    >
-                      Abacus ({abacusEntries.length} Students)
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTrackTab === "Vedic Maths"}
-                      onClick={() => setActiveTrackTab("Vedic Maths")}
-                      className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
-                        activeTrackTab === "Vedic Maths"
-                          ? "bg-vibrant-teal text-white shadow-none"
-                          : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-teal-50"
-                      }`}
-                    >
-                      Vedic Maths ({vedicEntries.length} Students)
-                    </button>
+                  {/* Track Tabs: Abacus (50 Students) vs Vedic Maths (6 Students) + Exam Time Benchmark */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Championship Track Results">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTrackTab === "Abacus"}
+                        onClick={() => setActiveTrackTab("Abacus")}
+                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
+                          activeTrackTab === "Abacus"
+                            ? "bg-vibrant-orange text-white shadow-none"
+                            : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-amber-50"
+                        }`}
+                      >
+                        Abacus ({abacusEntries.length} Students)
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={activeTrackTab === "Vedic Maths"}
+                        onClick={() => setActiveTrackTab("Vedic Maths")}
+                        className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider border-2 border-vibrant-dark transition-all cursor-pointer ${
+                          activeTrackTab === "Vedic Maths"
+                            ? "bg-vibrant-teal text-white shadow-none"
+                            : "bg-white text-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-teal-50"
+                        }`}
+                      >
+                        Vedic Maths ({vedicEntries.length} Students)
+                      </button>
+                    </div>
+                    <span className="text-[11px] font-bold text-slate-700 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1">
+                      ⏱️ Planned Time: <strong>45 Min</strong> for <strong>{activeTrackTab === "Abacus" ? "100" : "50"} Questions</strong>
+                    </span>
                   </div>
 
                   <div className="border-2 border-vibrant-dark rounded-2xl overflow-hidden bg-white">
@@ -306,7 +349,13 @@ export default function ChampionshipHonorRollContent({
                         filteredCohort.map((row) => (
                           <div
                             key={row.ref}
-                            className={`p-3 space-y-2 ${row.isChampion ? "bg-amber-50/90" : "bg-white"}`}
+                            className={`p-3 space-y-2 ${
+                              row.isChampion
+                                ? "bg-amber-50/90"
+                                : row.levelGroupIdx % 2 === 0
+                                  ? "bg-white"
+                                  : "bg-teal-50/45"
+                            } ${row.isLevelStart ? "border-t-2 border-slate-300" : ""}`}
                           >
                             <div className="flex items-start gap-2 min-w-0">
                               <span className="inline-flex items-center justify-center min-w-[1.75rem] h-6 px-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-black tabular-nums shrink-0">
@@ -327,11 +376,16 @@ export default function ChampionshipHonorRollContent({
                             <div className="grid grid-cols-3 gap-2">
                               <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
                                 <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Level</p>
-                                <p className="text-xs font-black text-teal-800">{row.level}</p>
+                                <p className="text-xs font-black text-teal-800">
+                                  {row.level}
+                                  {row.levelSeq !== null && (
+                                    <span className="ml-1 text-[10px] font-bold text-slate-600">#{row.levelSeq}</span>
+                                  )}
+                                </p>
                               </div>
                               <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
                                 <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Marks</p>
-                                <p className="text-xs font-black text-vibrant-orange tabular-nums">{row.marks}/100</p>
+                                <p className="text-xs font-black text-emerald-700 tabular-nums">{row.marks}/100</p>
                               </div>
                               <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
                                 <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Timing (mm:ss)</p>
@@ -350,7 +404,7 @@ export default function ChampionshipHonorRollContent({
                           <tr>
                             <th className="py-2.5 px-3 font-black">#</th>
                             <th className="py-2.5 px-3 font-black">Student Name</th>
-                            <th className="py-2.5 px-3 font-black">Level</th>
+                            <th className="py-2.5 px-3 font-black">Level (Seq.)</th>
                             <th className="py-2.5 px-3 font-black">Marks</th>
                             <th className="py-2.5 px-3 font-black">Timing (mm:ss)</th>
                           </tr>
@@ -366,7 +420,13 @@ export default function ChampionshipHonorRollContent({
                             filteredCohort.map((row) => (
                               <tr
                                 key={row.ref}
-                                className={row.isChampion ? "bg-amber-50/90 font-bold" : "hover:bg-slate-50"}
+                                className={`${
+                                  row.isChampion
+                                    ? "bg-amber-50/90 font-bold"
+                                    : row.levelGroupIdx % 2 === 0
+                                      ? "bg-white hover:bg-slate-50"
+                                      : "bg-teal-50/45 hover:bg-teal-50/75"
+                                } ${row.isLevelStart ? "border-t-2 border-slate-300" : ""}`}
                               >
                                 <td className="py-2 px-3 font-black text-vibrant-dark tabular-nums">{row.sr}</td>
                                 <td className="py-2 px-3 font-bold text-vibrant-dark">
@@ -377,8 +437,15 @@ export default function ChampionshipHonorRollContent({
                                     </span>
                                   )}
                                 </td>
-                                <td className="py-2 px-3 font-black text-teal-800">{row.level}</td>
-                                <td className="py-2 px-3 font-black text-vibrant-orange tabular-nums">{row.marks}</td>
+                                <td className="py-2 px-3 font-black text-teal-800">
+                                  <span>{row.level}</span>
+                                  {row.levelSeq !== null && (
+                                    <span className="ml-1.5 inline-block text-[10px] font-black px-1.5 py-0.5 rounded-md bg-white/90 text-slate-700 border border-slate-300 tabular-nums">
+                                      #{row.levelSeq}
+                                    </span>
+                                  )}
+                                </td>
+                                <td className="py-2 px-3 font-black text-emerald-700 tabular-nums">{row.marks}</td>
                                 <td className="py-2 px-3 text-gray-600 font-semibold tabular-nums">{row.timing}</td>
                               </tr>
                             ))
