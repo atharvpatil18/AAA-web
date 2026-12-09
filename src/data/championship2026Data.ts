@@ -106,6 +106,7 @@ export interface ChampionshipWinner {
   videoUrl?: string;
   videoQuote?: string;
   videoTakeaway?: string;
+  videoTranscript?: string;
   videoConsentNote?: string;
 }
 
@@ -281,6 +282,8 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
         "Before joining Arnav Abacus Academy, I did not have much confidence in calculations. You have taught me not only Abacus, but also how to believe in myself and never give up.",
       videoTakeaway:
         "1-year disciplined journey at AAA • 100% accuracy across 4 consecutive levels • Fluent visualization from calculation hesitation to National Champion.",
+      videoTranscript:
+        "Thank you so much Sir and Ma'am for always inspiring and motivating me. Before joining Arnav Abacus Academy, I did not have much confidence in doing calculations. Because of your guidance, support, and encouragement, I have become much more confident. Now I can do difficult maths calculations quickly and confidently, and I feel so proud of myself. You have taught me not only Abacus, but also how to believe in myself and never give up.",
       videoConsentNote:
         "Voluntary student testimonial recorded prior to National Championship 2026 results • Shared with verified parent consent.",
     },
