@@ -296,7 +296,55 @@ export default function ChampionshipHonorRollContent({
                   </div>
 
                   <div className="border-2 border-vibrant-dark rounded-2xl overflow-hidden bg-white">
-                    <div className="overflow-x-auto max-h-96 overflow-y-auto">
+                    {/* Mobile Card List (< 640px): All fields visible without horizontal scroll */}
+                    <div className="sm:hidden max-h-[28rem] overflow-y-auto divide-y divide-slate-200">
+                      {filteredCohort.length === 0 ? (
+                        <p className="p-4 text-center text-xs font-bold text-gray-500">
+                          No matching student found in {activeTrackTab}.
+                        </p>
+                      ) : (
+                        filteredCohort.map((row) => (
+                          <div
+                            key={row.ref}
+                            className={`p-3 space-y-2 ${row.isChampion ? "bg-amber-50/90" : "bg-white"}`}
+                          >
+                            <div className="flex items-start gap-2 min-w-0">
+                              <span className="inline-flex items-center justify-center min-w-[1.75rem] h-6 px-1.5 rounded-lg bg-slate-900 text-white text-[11px] font-black tabular-nums shrink-0">
+                                #{row.sr}
+                              </span>
+                              <div className="min-w-0">
+                                <p className="text-sm font-black text-vibrant-dark leading-snug break-words">
+                                  {row.name}
+                                </p>
+                                {row.isChampion && (
+                                  <span className="mt-1 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-vibrant-gold text-vibrant-dark border border-vibrant-dark">
+                                    National Champion
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="grid grid-cols-3 gap-2">
+                              <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
+                                <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Level</p>
+                                <p className="text-xs font-black text-teal-800">{row.level}</p>
+                              </div>
+                              <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
+                                <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Marks</p>
+                                <p className="text-xs font-black text-vibrant-orange tabular-nums">{row.marks}/100</p>
+                              </div>
+                              <div className="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-center">
+                                <p className="text-[9px] font-bold uppercase tracking-wider text-gray-500">Timing (mm:ss)</p>
+                                <p className="text-xs font-black text-vibrant-dark tabular-nums">{row.timing}</p>
+                              </div>
+                            </div>
+                          </div>
+                        ))
+                      )}
+                    </div>
+
+                    {/* Desktop/Tablet Table (>= 640px) */}
+                    <div className="hidden sm:block overflow-x-auto max-h-96 overflow-y-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead className="bg-slate-900 text-white sticky top-0 z-10">
                           <tr>
@@ -308,25 +356,33 @@ export default function ChampionshipHonorRollContent({
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200">
-                          {filteredCohort.map((row) => (
-                            <tr
-                              key={row.ref}
-                              className={row.isChampion ? "bg-amber-50/90 font-bold" : "hover:bg-slate-50"}
-                            >
-                              <td className="py-2 px-3 font-black text-vibrant-dark tabular-nums">{row.sr}</td>
-                              <td className="py-2 px-3 font-bold text-vibrant-dark">
-                                {row.name}
-                                {row.isChampion && (
-                                  <span className="ml-2 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-vibrant-gold text-vibrant-dark border border-vibrant-dark">
-                                    National Champion
-                                  </span>
-                                )}
+                          {filteredCohort.length === 0 ? (
+                            <tr>
+                              <td colSpan={5} className="py-4 px-3 text-center text-xs font-bold text-gray-500">
+                                No matching student found in {activeTrackTab}.
                               </td>
-                              <td className="py-2 px-3 font-black text-teal-800">{row.level}</td>
-                              <td className="py-2 px-3 font-black text-vibrant-orange tabular-nums">{row.marks}</td>
-                              <td className="py-2 px-3 text-gray-600 font-semibold tabular-nums">{row.timing}</td>
                             </tr>
-                          ))}
+                          ) : (
+                            filteredCohort.map((row) => (
+                              <tr
+                                key={row.ref}
+                                className={row.isChampion ? "bg-amber-50/90 font-bold" : "hover:bg-slate-50"}
+                              >
+                                <td className="py-2 px-3 font-black text-vibrant-dark tabular-nums">{row.sr}</td>
+                                <td className="py-2 px-3 font-bold text-vibrant-dark">
+                                  {row.name}
+                                  {row.isChampion && (
+                                    <span className="ml-2 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-vibrant-gold text-vibrant-dark border border-vibrant-dark">
+                                      National Champion
+                                    </span>
+                                  )}
+                                </td>
+                                <td className="py-2 px-3 font-black text-teal-800">{row.level}</td>
+                                <td className="py-2 px-3 font-black text-vibrant-orange tabular-nums">{row.marks}</td>
+                                <td className="py-2 px-3 text-gray-600 font-semibold tabular-nums">{row.timing}</td>
+                              </tr>
+                            ))
+                          )}
                         </tbody>
                       </table>
                     </div>

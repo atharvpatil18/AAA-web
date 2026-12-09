@@ -293,7 +293,7 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
     { sr: 17, ref: "NLC26-A17", name: "Ruhaan Motwani", track: "Abacus", level: "SR-0", marks: 99, timing: "29:08" },
     { sr: 18, ref: "NLC26-A18", name: "Shlok Mahajan", track: "Abacus", level: "SR-0", marks: 99, timing: "18:00" },
     { sr: 19, ref: "NLC26-A19", name: "Zeel Patil", track: "Abacus", level: "SR-0", marks: 99, timing: "13:00" },
-    { sr: 20, ref: "NLC26-A20", name: "Kriyansh Rahul Chhabria", track: "Abacus", level: "SK-3", marks: 100, timing: "18:00" },
+    { sr: 20, ref: "NLC26-A20", name: "Kriyansh Rahul Chhabria", track: "Abacus", level: "SK-3", marks: 100, timing: "08:00" },
     { sr: 21, ref: "NLC26-A21", name: "Maneet Muttepawar", track: "Abacus", level: "SK-1", marks: 100, timing: "26:08" },
     { sr: 22, ref: "NLC26-A22", name: "Maiesha Anand", track: "Abacus", level: "SK-1", marks: 100, timing: "20:50" },
     { sr: 23, ref: "NLC26-A23", name: "Pranjal Satapathy", track: "Abacus", level: "SK-1", marks: 100, timing: "18:06" },
