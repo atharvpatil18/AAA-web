@@ -102,6 +102,11 @@ export interface ChampionshipWinner {
   photoAlt?: string;
   /** Structured per-track achievement lines for clear card presentation */
   achievementDetails?: string[];
+  /** Verified student video testimonial path (only rendered when publicDisplayApproved & parentConsentVerified) */
+  videoUrl?: string;
+  videoQuote?: string;
+  videoTakeaway?: string;
+  videoConsentNote?: string;
 }
 
 export interface OfficialVerificationGate {
@@ -271,6 +276,13 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
       achievementDetails: [
         "Abacus (SR-2): 100/100 • 23 Min & 00 Seconds",
       ],
+      videoUrl: "/videos/manasvi-bagul-nlc-2026-testimonial.mp4",
+      videoQuote:
+        "Before joining Arnav Abacus Academy, I did not have much confidence in calculations. You have taught me not only Abacus, but also how to believe in myself and never give up.",
+      videoTakeaway:
+        "1-year disciplined journey at AAA • 100% accuracy across 4 consecutive levels • Fluent visualization from calculation hesitation to National Champion.",
+      videoConsentNote:
+        "Voluntary student testimonial recorded prior to National Championship 2026 results • Shared with verified parent consent.",
     },
   ],
   cohortResults: [
