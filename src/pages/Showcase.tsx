@@ -15,30 +15,77 @@ import { sanitizeHtml } from "../lib/securitySanitizer";
 import { NATIONAL_CHAMPIONSHIP_2026, hasVerifiedChampionshipResults } from "../data/championship2026Data";
 import ChampionshipHonorRollContent from "../components/ChampionshipHonorRollContent";
 
-/* ── Confetti helper (reused from PublicSuccessWall) ── */
-interface ConfettiParticle { id: number; x: number; y: number; color: string; angle: number; speed: number; size: number; opacity: number; }
-const CONFETTI_COLORS = ["#f59e0b","#ef4444","#10b981","#6366f1","#f97316","#ec4899"];
+/* ── Confetti & Celebration Rays helper ── */
+interface ConfettiParticle {
+  id: number;
+  x: number;
+  y: number;
+  color: string;
+  angle: number;
+  speed: number;
+  size: number;
+  opacity: number;
+  symbol?: string;
+}
+interface CelebrationRay {
+  id: number;
+  x: number;
+  y: number;
+}
+const CONFETTI_COLORS = ["#f59e0b", "#ef4444", "#10b981", "#6366f1", "#f97316", "#ec4899"];
+const CELEBRATION_SYMBOLS = ["🏆", "✨", "🌟", "🎉", "👏", "🥇"];
 function useShowcaseConfetti() {
   const [particles, setParticles] = useState<ConfettiParticle[]>([]);
+  const [ray, setRay] = useState<CelebrationRay | null>(null);
   const frameRef = useRef<number | null>(null);
+  const rayTimerRef = useRef<number | null>(null);
+
   const burst = useCallback((ox: number, oy: number) => {
-    const ps: ConfettiParticle[] = Array.from({ length: 22 }, (_, i) => ({
-      id: Date.now() + i, x: ox, y: oy,
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    if (rayTimerRef.current) window.clearTimeout(rayTimerRef.current);
+
+    setRay({ id: Date.now(), x: ox, y: oy });
+    rayTimerRef.current = window.setTimeout(() => setRay(null), 650);
+
+    const ps: ConfettiParticle[] = Array.from({ length: 18 }, (_, i) => ({
+      id: Date.now() + i,
+      x: ox,
+      y: oy,
       color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-      angle: (i / 22) * 360, speed: 2 + Math.random() * 4,
-      size: 5 + Math.random() * 5, opacity: 1,
+      angle: (i / 18) * 360,
+      speed: 2.2 + Math.random() * 3.8,
+      size: 5 + Math.random() * 5,
+      opacity: 1,
+      symbol: i % 3 === 0 ? CELEBRATION_SYMBOLS[(i / 3) % CELEBRATION_SYMBOLS.length] : undefined,
     }));
     setParticles(ps);
     let tick = 0;
     const animate = () => {
       tick++;
-      setParticles(prev => prev.map(p => ({ ...p, x: p.x + Math.cos((p.angle * Math.PI) / 180) * p.speed, y: p.y + Math.sin((p.angle * Math.PI) / 180) * p.speed + tick * 0.15, opacity: Math.max(0, p.opacity - 0.025) })).filter(p => p.opacity > 0));
-      if (tick < 60) frameRef.current = requestAnimationFrame(animate);
+      setParticles((prev) =>
+        prev
+          .map((p) => ({
+            ...p,
+            x: p.x + Math.cos((p.angle * Math.PI) / 180) * p.speed,
+            y: p.y + Math.sin((p.angle * Math.PI) / 180) * p.speed + tick * 0.14,
+            opacity: Math.max(0, p.opacity - 0.026),
+          }))
+          .filter((p) => p.opacity > 0)
+      );
+      if (tick < 55) frameRef.current = requestAnimationFrame(animate);
     };
     frameRef.current = requestAnimationFrame(animate);
   }, []);
-  useEffect(() => () => { if (frameRef.current) cancelAnimationFrame(frameRef.current); }, []);
-  return { particles, burst };
+
+  useEffect(() => () => {
+    if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    if (rayTimerRef.current) window.clearTimeout(rayTimerRef.current);
+  }, []);
+
+  return { particles, ray, burst };
 }
 
 interface SuccessItem {
@@ -101,7 +148,7 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
   const [applaudCounts, setApplaudCounts] = useState<Record<string, number>>({});
   const [applaudedItems, setApplaudedItems] = useState<Record<string, boolean>>({});
   const [popItem, setPopItem] = useState<string | null>(null);
-  const { particles, burst } = useShowcaseConfetti();
+  const { particles, ray, burst } = useShowcaseConfetti();
 
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -497,13 +544,71 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
   };
 
   return (
-    <div id="showcase-page-container" className="bg-[#FFFDF9] min-h-screen">
-      {/* Confetti Canvas Layer */}
-      {particles.length > 0 && (
-        <div className="fixed inset-0 pointer-events-none z-[9999]" aria-hidden="true">
-          {particles.map((p) => (
-            <div key={p.id} style={{ position: "fixed", left: p.x, top: p.y, width: p.size, height: p.size, backgroundColor: p.color, opacity: p.opacity, borderRadius: Math.random() > 0.5 ? "50%" : "2px", transform: `rotate(${p.angle}deg)`, pointerEvents: "none" }} />
-          ))}
+    <div
+      id="showcase-page-container"
+      className="bg-[#FFFDF9] min-h-screen"
+      onClick={(e) => {
+        if (e.clientX || e.clientY) {
+          burst(e.clientX, e.clientY);
+        }
+      }}
+    >
+      {/* Celebratory Golden Rays & Confetti Burst Layer */}
+      {(ray || particles.length > 0) && (
+        <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden" aria-hidden="true">
+          {ray && (
+            <motion.div
+              key={ray.id}
+              initial={{ scale: 0.25, opacity: 0.9 }}
+              animate={{ scale: 1.9, opacity: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              style={{
+                position: "fixed",
+                left: ray.x - 48,
+                top: ray.y - 48,
+                width: 96,
+                height: 96,
+                borderRadius: "9999px",
+                background:
+                  "radial-gradient(circle, rgba(251,191,36,0.55) 0%, rgba(245,158,11,0.25) 45%, rgba(251,191,36,0) 75%)",
+                boxShadow: "0 0 28px 6px rgba(251,191,36,0.35)",
+              }}
+            />
+          )}
+          {particles.map((p) =>
+            p.symbol ? (
+              <span
+                key={p.id}
+                style={{
+                  position: "fixed",
+                  left: p.x - 8,
+                  top: p.y - 8,
+                  opacity: p.opacity,
+                  fontSize: "16px",
+                  lineHeight: 1,
+                  pointerEvents: "none",
+                }}
+              >
+                {p.symbol}
+              </span>
+            ) : (
+              <div
+                key={p.id}
+                style={{
+                  position: "fixed",
+                  left: p.x,
+                  top: p.y,
+                  width: p.size,
+                  height: p.size,
+                  backgroundColor: p.color,
+                  opacity: p.opacity,
+                  borderRadius: p.id % 2 === 0 ? "50%" : "2px",
+                  transform: `rotate(${p.angle}deg)`,
+                  pointerEvents: "none",
+                }}
+              />
+            )
+          )}
         </div>
       )}
 
