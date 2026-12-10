@@ -151,6 +151,7 @@ export interface CohortScoreEntry {
   marks: number;
   timing: string;
   isChampion?: boolean;
+  awardBadge?: "1st Batch Topper" | "2nd Batch Topper" | "3rd Batch Topper";
 }
 
 export interface NationalChampionship2026Config {
@@ -209,7 +210,7 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
   mockBenchmarkNote:
     "Approximately 40% of participating students solved 100 questions with 100% accuracy in under 20 minutes during mock-paper practice.",
   felicitationNote:
-    "IIT Delhi Award Ceremony (22 Dec 2026): National Champions Arnav Nitin Patil and Manasvi Yogesh Bagul will be honoured at IIT Delhi. Across all 56 AAA exam entries: 37 scored 100% (31/50 Abacus • 6/6 Vedic Maths), 5 scored 99%, 8 scored 98%, and 1 each scored 97%, 96%, 95%, 94%, 88%, and 80%. Level-wise Batch Toppers (Speed with Accuracy) will be shared by AVAS on 10 December 2026.",
+    "IIT Delhi Award Ceremony (22 Dec 2026): National Champions Arnav Nitin Patil (Vedic Math & Abacus Math) and Manasvi Yogesh Bagul (Abacus Math) will be honoured at IIT Delhi. Across all 56 AAA exam entries: 37 scored 100% (31/50 Abacus • 6/6 Vedic Maths), 5 scored 99%, 8 scored 98%, and 1 each scored 97%, 96%, 95%, 94%, 88%, and 80%. 15 AAA Batch Toppers (8 First, 4 Second, 3 Third) announced by AVAS on 10 December 2026.",
   officialPortalUrl: "https://abacus-vedicmaths.com/nlc-2026/",
   blogSlug: "national-level-abacus-vedic-maths-championship-2026",
   blogPath: "/blog/national-level-abacus-vedic-maths-championship-2026",
@@ -260,8 +261,8 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
       publicDisplayApproved: true,
       parentConsentVerified: true,
       achievementDetails: [
-        "Abacus (SR-3): 100/100 • 8 Min & 01 Seconds",
-        "Vedic Maths (JVM-1): 100/100 • 2 Min & 51 Seconds",
+        "🧮 Abacus (SR-3): 100/100 • ⏱️ 8 Min & 01 Seconds",
+        "⚡ Vedic Maths (JVM-1): 100/100 • ⏱️ 2 Min & 51 Seconds",
       ],
     },
     {
@@ -275,7 +276,7 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
       publicDisplayApproved: true,
       parentConsentVerified: true,
       achievementDetails: [
-        "Abacus (SR-2): 100/100 • 23 Min & 00 Seconds",
+        "🧮 Abacus (SR-2): 100/100 • ⏱️ 23 Min & 00 Seconds",
       ],
       videoUrl: "/videos/manasvi-bagul-nlc-2026-testimonial.mp4",
       videoQuote:
@@ -285,20 +286,20 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
       videoTranscript:
         "Thank you so much Sir and Ma'am for always inspiring and motivating me. Before joining Arnav Abacus Academy, I did not have much confidence in doing calculations. Because of your guidance, support, and encouragement, I have become much more confident. Now I can do difficult maths calculations quickly and confidently, and I feel so proud of myself. You have taught me not only Abacus, but also how to believe in myself and never give up.",
       videoConsentNote:
-        "Voluntary student testimonial recorded prior to National Championship 2026 results • Shared with verified parent consent.",
+        "Voluntary student testimonial recorded prior to National Level Championship 2026 results • Shared with verified parent consent.",
     },
   ],
   cohortResults: [
     { sr: 1, ref: "NLC26-A01", name: "Arnav Nitin Patil", track: "Abacus", level: "SR-3", marks: 100, timing: "08:01", isChampion: true },
     { sr: 2, ref: "NLC26-A02", name: "Manasvi Bagul", track: "Abacus", level: "SR-2", marks: 100, timing: "23:00", isChampion: true },
-    { sr: 3, ref: "NLC26-A03", name: "Ovi Vora", track: "Abacus", level: "KG-1", marks: 100, timing: "06:30" },
-    { sr: 4, ref: "NLC26-A04", name: "Daksh Singhal", track: "Abacus", level: "KG-1", marks: 98, timing: "06:00" },
+    { sr: 3, ref: "NLC26-A03", name: "Ovi Vora", track: "Abacus", level: "KG-1", marks: 100, timing: "06:30", awardBadge: "1st Batch Topper" },
+    { sr: 4, ref: "NLC26-A04", name: "Daksh Singhal", track: "Abacus", level: "KG-1", marks: 98, timing: "06:00", awardBadge: "3rd Batch Topper" },
     { sr: 5, ref: "NLC26-A05", name: "Sharvil Sable", track: "Abacus", level: "KG-1", marks: 98, timing: "06:28" },
-    { sr: 6, ref: "NLC26-A06", name: "Krishiv Khandelwal", track: "Abacus", level: "KG-2", marks: 100, timing: "07:53" },
-    { sr: 7, ref: "NLC26-A07", name: "Aarya Pawar Chaudhary", track: "Abacus", level: "KG-2", marks: 100, timing: "08:21" },
-    { sr: 8, ref: "NLC26-A08", name: "Hitansh Agarwal", track: "Abacus", level: "JR-0", marks: 100, timing: "05:25" },
-    { sr: 9, ref: "NLC26-A09", name: "Hitanshi Agarwal", track: "Abacus", level: "JR-0", marks: 100, timing: "08:52" },
-    { sr: 10, ref: "NLC26-A10", name: "Ovi Kadam", track: "Abacus", level: "JR-0", marks: 100, timing: "12:00" },
+    { sr: 6, ref: "NLC26-A06", name: "Krishiv Khandelwal", track: "Abacus", level: "KG-2", marks: 100, timing: "07:53", awardBadge: "1st Batch Topper" },
+    { sr: 7, ref: "NLC26-A07", name: "Aarya Pawar Chaudhary", track: "Abacus", level: "KG-2", marks: 100, timing: "08:21", awardBadge: "2nd Batch Topper" },
+    { sr: 8, ref: "NLC26-A08", name: "Hitansh Agarwal", track: "Abacus", level: "JR-0", marks: 100, timing: "05:25", awardBadge: "1st Batch Topper" },
+    { sr: 9, ref: "NLC26-A09", name: "Hitanshi Agarwal", track: "Abacus", level: "JR-0", marks: 100, timing: "08:52", awardBadge: "2nd Batch Topper" },
+    { sr: 10, ref: "NLC26-A10", name: "Ovi Kadam", track: "Abacus", level: "JR-0", marks: 100, timing: "12:00", awardBadge: "3rd Batch Topper" },
     { sr: 11, ref: "NLC26-A11", name: "Paridhi Singh", track: "Abacus", level: "JR-0", marks: 100, timing: "16:15" },
     { sr: 12, ref: "NLC26-A12", name: "IRA SONAWANE", track: "Abacus", level: "JR-0", marks: 100, timing: "17:03" },
     { sr: 13, ref: "NLC26-A13", name: "Rajvvika Nikam", track: "Abacus", level: "JR-0", marks: 100, timing: "20:14" },
@@ -309,7 +310,7 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
     { sr: 18, ref: "NLC26-A18", name: "Vrushank Upadhye", track: "Abacus", level: "JR-1", marks: 98, timing: "13:20" },
     { sr: 19, ref: "NLC26-A19", name: "Ishani Satpute", track: "Abacus", level: "JR-1", marks: 98, timing: "18:15" },
     { sr: 20, ref: "NLC26-A20", name: "Arnish Jhamtani", track: "Abacus", level: "JR-3", marks: 100, timing: "31:40" },
-    { sr: 21, ref: "NLC26-A21", name: "Paridhi Bansal", track: "Abacus", level: "SK-0", marks: 100, timing: "13:00" },
+    { sr: 21, ref: "NLC26-A21", name: "Paridhi Bansal", track: "Abacus", level: "SK-0", marks: 100, timing: "13:00", awardBadge: "1st Batch Topper" },
     { sr: 22, ref: "NLC26-A22", name: "Sameehan Matsagar", track: "Abacus", level: "SK-0", marks: 100, timing: "17:38" },
     { sr: 23, ref: "NLC26-A23", name: "Ashwath Dhanvijay Patil", track: "Abacus", level: "SK-0", marks: 100, timing: "17:41" },
     { sr: 24, ref: "NLC26-A24", name: "Agastya Dhanvijay Patil", track: "Abacus", level: "SK-0", marks: 100, timing: "22:40" },
@@ -321,15 +322,15 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
     { sr: 30, ref: "NLC26-A30", name: "Maneet Muttepawar", track: "Abacus", level: "SK-1", marks: 100, timing: "26:08" },
     { sr: 31, ref: "NLC26-A31", name: "Prisha Satapathy", track: "Abacus", level: "SK-1", marks: 98, timing: "23:01" },
     { sr: 32, ref: "NLC26-A32", name: "Jivni Jain", track: "Abacus", level: "SK-1", marks: 95, timing: "31:35" },
-    { sr: 33, ref: "NLC26-A33", name: "Kriyansh Rahul Chhabria", track: "Abacus", level: "SK-3", marks: 100, timing: "08:00" },
-    { sr: 34, ref: "NLC26-A34", name: "Trisha Sable", track: "Abacus", level: "SR-0", marks: 100, timing: "10:50" },
-    { sr: 35, ref: "NLC26-A35", name: "Tanush Mulay", track: "Abacus", level: "SR-0", marks: 100, timing: "11:04" },
-    { sr: 36, ref: "NLC26-A36", name: "Tanish Mulay", track: "Abacus", level: "SR-0", marks: 100, timing: "13:13" },
+    { sr: 33, ref: "NLC26-A33", name: "Kriyansh Rahul Chhabria", track: "Abacus", level: "SK-3", marks: 100, timing: "08:00", awardBadge: "1st Batch Topper" },
+    { sr: 34, ref: "NLC26-A34", name: "Trisha Sable", track: "Abacus", level: "SR-0", marks: 100, timing: "10:50", awardBadge: "1st Batch Topper" },
+    { sr: 35, ref: "NLC26-A35", name: "Tanush Mulay", track: "Abacus", level: "SR-0", marks: 100, timing: "11:04", awardBadge: "2nd Batch Topper" },
+    { sr: 36, ref: "NLC26-A36", name: "Tanish Mulay", track: "Abacus", level: "SR-0", marks: 100, timing: "13:13", awardBadge: "3rd Batch Topper" },
     { sr: 37, ref: "NLC26-A37", name: "Spruha Arbune", track: "Abacus", level: "SR-0", marks: 100, timing: "21:00" },
     { sr: 38, ref: "NLC26-A38", name: "Zeel Patil", track: "Abacus", level: "SR-0", marks: 99, timing: "13:00" },
     { sr: 39, ref: "NLC26-A39", name: "Shlok Mahajan", track: "Abacus", level: "SR-0", marks: 99, timing: "18:00" },
     { sr: 40, ref: "NLC26-A40", name: "Ruhaan Motwani", track: "Abacus", level: "SR-0", marks: 99, timing: "29:08" },
-    { sr: 41, ref: "NLC26-A41", name: "Navya Patil", track: "Abacus", level: "SR-1", marks: 100, timing: "13:22" },
+    { sr: 41, ref: "NLC26-A41", name: "Navya Patil", track: "Abacus", level: "SR-1", marks: 100, timing: "13:22", awardBadge: "1st Batch Topper" },
     { sr: 42, ref: "NLC26-A42", name: "Spriha Kamath", track: "Abacus", level: "SR-1", marks: 100, timing: "20:01" },
     { sr: 43, ref: "NLC26-A43", name: "Devaansh Ganjoo", track: "Abacus", level: "SR-1", marks: 100, timing: "23:20" },
     { sr: 44, ref: "NLC26-A44", name: "Saksham Arakhrao", track: "Abacus", level: "SR-1", marks: 99, timing: "19:14" },
@@ -340,8 +341,8 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
     { sr: 49, ref: "NLC26-A49", name: "Shreya Asarma", track: "Abacus", level: "SR-2", marks: 100, timing: "38:40" },
     { sr: 50, ref: "NLC26-A50", name: "Mayank Agarwal", track: "Abacus", level: "SR-2", marks: 98, timing: "37:30" },
     { sr: 1, ref: "NLC26-V01", name: "ARNAV NITIN PATIL", track: "Vedic Maths", level: "JVM-1", marks: 100, timing: "02:51", isChampion: true },
-    { sr: 2, ref: "NLC26-V02", name: "SHANTANU GHORPADE", track: "Vedic Maths", level: "JVM-0", marks: 100, timing: "14:00" },
-    { sr: 3, ref: "NLC26-V03", name: "ADIYAA DESHMUKH", track: "Vedic Maths", level: "JVM-0", marks: 100, timing: "14:40" },
+    { sr: 2, ref: "NLC26-V02", name: "SHANTANU GHORPADE", track: "Vedic Maths", level: "JVM-0", marks: 100, timing: "14:00", awardBadge: "1st Batch Topper" },
+    { sr: 3, ref: "NLC26-V03", name: "ADIYAA DESHMUKH", track: "Vedic Maths", level: "JVM-0", marks: 100, timing: "14:40", awardBadge: "2nd Batch Topper" },
     { sr: 4, ref: "NLC26-V04", name: "ADVIKA GHORPADE", track: "Vedic Maths", level: "VM-0", marks: 100, timing: "19:48" },
     { sr: 5, ref: "NLC26-V05", name: "Mayank Agarwal", track: "Vedic Maths", level: "VM-0", marks: 100, timing: "20:00" },
     { sr: 6, ref: "NLC26-V06", name: "HRIDAY PATNAIK", track: "Vedic Maths", level: "VM-0", marks: 100, timing: "42:00" },

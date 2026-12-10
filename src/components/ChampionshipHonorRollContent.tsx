@@ -17,6 +17,7 @@ import { useSearchParams } from "react-router-dom";
 import { Play } from "lucide-react";
 import {
   ChampionshipWinner,
+  CohortScoreEntry,
   NATIONAL_CHAMPIONSHIP_2026,
   getChampionshipDisclosureState,
   getPublishableChampionshipWinners,
@@ -24,6 +25,12 @@ import {
 import { useLanguage } from "../lib/LanguageContext";
 import ShareButton from "./ShareButton";
 import ChampionVideoModal from "./ChampionVideoModal";
+
+const BATCH_TOPPER_BADGE_CLASSES: Record<NonNullable<CohortScoreEntry["awardBadge"]>, string> = {
+  "1st Batch Topper": "bg-emerald-100 text-emerald-900 border-emerald-700",
+  "2nd Batch Topper": "bg-sky-100 text-sky-900 border-sky-700",
+  "3rd Batch Topper": "bg-orange-100 text-orange-900 border-orange-700",
+};
 
 interface ChampionshipHonorRollContentProps {
   /** Use compact 2-col winner grid inside modals vs 3-col on Showcase */
@@ -66,13 +73,17 @@ export default function ChampionshipHonorRollContent({
       ? "grid grid-cols-1 sm:grid-cols-2 gap-3"
       : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4";
 
-  const winnersMetricValue = isDeclared
-    ? NATIONAL_CHAMPIONSHIP_2026.reconciliation.awardWinnersCount
-    : t("nlc2026WinnersAwaited");
-
   const cohortEntries = NATIONAL_CHAMPIONSHIP_2026.cohortResults || [];
   const abacusEntries = cohortEntries.filter((e) => e.track === "Abacus");
   const vedicEntries = cohortEntries.filter((e) => e.track === "Vedic Maths");
+  const abacusChampionCount = abacusEntries.filter((e) => e.isChampion).length;
+  const vedicChampionCount = vedicEntries.filter((e) => e.isChampion).length;
+  const totalChampionTitles = abacusChampionCount + vedicChampionCount;
+  const winnersMetricValue = isDeclared ? totalChampionTitles : t("nlc2026WinnersAwaited");
+
+  const batchToppers1st = cohortEntries.filter((e) => e.awardBadge === "1st Batch Topper");
+  const batchToppers2nd = cohortEntries.filter((e) => e.awardBadge === "2nd Batch Topper");
+  const batchToppers3rd = cohortEntries.filter((e) => e.awardBadge === "3rd Batch Topper");
   const activeTrackEntries = activeTrackTab === "Abacus" ? abacusEntries : vedicEntries;
 
   const enrichedTrackEntries = (() => {
@@ -144,6 +155,11 @@ export default function ChampionshipHonorRollContent({
           <span className="text-[10px] sm:text-xs font-black text-vibrant-dark block mt-0.5">
             {t("nlc2026WinnersLabel")}
           </span>
+          {isDeclared && (
+            <span className="text-[10px] font-bold text-slate-600 block mt-0.5">
+              Abacus: {abacusChampionCount} • Vedic Maths: {vedicChampionCount}
+            </span>
+          )}
         </div>
       </div>
 
@@ -156,7 +172,8 @@ export default function ChampionshipHonorRollContent({
                 <div className="text-xs sm:text-sm leading-relaxed">
                   <span className="font-black text-amber-900">IIT Delhi Award Ceremony (22 Dec 2026): </span>
                   <span className="font-semibold text-slate-800">
-                    National Champions <strong>Arnav Nitin Patil</strong> and <strong>Manasvi Yogesh Bagul</strong> will be honoured at IIT Delhi.
+                    National Champions <strong>Arnav Nitin Patil</strong> (Vedic Math &amp; Abacus Math) and{" "}
+                    <strong>Manasvi Yogesh Bagul</strong> (Abacus Math) will be honoured at IIT Delhi.
                   </span>
                 </div>
               </div>
@@ -193,13 +210,6 @@ export default function ChampionshipHonorRollContent({
                   </div>
                 </div>
               </div>
-
-              <div className="pt-2 border-t border-amber-200/80 flex items-start gap-2 text-xs text-slate-700 font-semibold">
-                <span aria-hidden="true">📅</span>
-                <span>
-                  <strong className="text-vibrant-dark">Batch Toppers (Speed with Accuracy):</strong> Level-wise list will be shared by AVAS on <strong>10 December 2026</strong>.
-                </span>
-              </div>
             </div>
           )}
 
@@ -222,8 +232,12 @@ export default function ChampionshipHonorRollContent({
                 {publishableWinners.map((winner) => (
                   <div
                     key={winner.id}
-                    className="p-4 bg-white border-2 border-vibrant-dark rounded-2xl shadow-[3px_3px_0_0_#1A2E35] space-y-2"
+                    className="relative overflow-hidden p-4 bg-gradient-to-br from-white via-white to-amber-50/60 border-2 border-vibrant-dark rounded-2xl shadow-[3px_3px_0_0_#1A2E35] space-y-2.5"
                   >
+                    <div
+                      className="pointer-events-none absolute -top-8 -right-8 w-28 h-28 rounded-full bg-amber-300/25 blur-xl"
+                      aria-hidden="true"
+                    />
                     {winner.photoUrl && (
                       <div className="aspect-[4/3] w-full rounded-xl overflow-hidden border border-vibrant-dark/20 bg-slate-100">
                         <img
@@ -384,6 +398,13 @@ export default function ChampionshipHonorRollContent({
                                     National Champion
                                   </span>
                                 )}
+                                {!row.isChampion && row.awardBadge && (
+                                  <span
+                                    className={`mt-1 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full border ${BATCH_TOPPER_BADGE_CLASSES[row.awardBadge]}`}
+                                  >
+                                    {row.awardBadge}
+                                  </span>
+                                )}
                               </div>
                             </div>
 
@@ -450,6 +471,13 @@ export default function ChampionshipHonorRollContent({
                                       National Champion
                                     </span>
                                   )}
+                                  {!row.isChampion && row.awardBadge && (
+                                    <span
+                                      className={`ml-2 inline-block text-[10px] font-black uppercase px-2 py-0.5 rounded-full border ${BATCH_TOPPER_BADGE_CLASSES[row.awardBadge]}`}
+                                    >
+                                      {row.awardBadge}
+                                    </span>
+                                  )}
                                 </td>
                                 <td className="py-2 px-3 font-black text-teal-800">
                                   <span>{row.level}</span>
@@ -472,6 +500,131 @@ export default function ChampionshipHonorRollContent({
               )}
             </div>
           )}
+
+          {/* Batch Toppers 3-Tier Honor Board + Every Participant Celebration + Official Awards */}
+          <div className="p-4 sm:p-5 bg-amber-50/70 border-2 border-amber-300 rounded-2xl space-y-3 text-vibrant-dark">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-wider text-amber-900 block">
+                  🏅 Batch Toppers — Speed with Accuracy (10 Dec 2026)
+                </span>
+                <span className="text-[11px] font-semibold text-slate-600 block">
+                  Recognising top achievers in their respective exam level across the entire AVAS franchise.
+                </span>
+              </div>
+              <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-slate-700">
+                Abacus: 7 Levels (1st) • 3 (2nd) • 3 (3rd) | Vedic: 1 Level (1st &amp; 2nd)
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              {/* 1st Batch Toppers */}
+              <div className="bg-white border-2 border-emerald-600/40 rounded-2xl p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2 border-b border-emerald-100 pb-1.5">
+                  <span className="text-xs font-black text-emerald-900">🥇 1st Batch Toppers</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
+                    {batchToppers1st.length} Students
+                  </span>
+                </div>
+                <ul className="space-y-1">
+                  {batchToppers1st.map((tEntry) => (
+                    <li key={tEntry.ref} className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-slate-800 truncate">{tEntry.name}</span>
+                      <span className="shrink-0 font-black text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        {tEntry.track === "Vedic Maths" ? "Vedic" : "Abacus"} • {tEntry.level}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 2nd Batch Toppers */}
+              <div className="bg-white border-2 border-sky-600/40 rounded-2xl p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2 border-b border-sky-100 pb-1.5">
+                  <span className="text-xs font-black text-sky-900">🥈 2nd Batch Toppers</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-sky-100 text-sky-900">
+                    {batchToppers2nd.length} Students
+                  </span>
+                </div>
+                <ul className="space-y-1">
+                  {batchToppers2nd.map((tEntry) => (
+                    <li key={tEntry.ref} className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-slate-800 truncate">{tEntry.name}</span>
+                      <span className="shrink-0 font-black text-[10px] px-1.5 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">
+                        {tEntry.track === "Vedic Maths" ? "Vedic" : "Abacus"} • {tEntry.level}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* 3rd Batch Toppers */}
+              <div className="bg-white border-2 border-orange-500/40 rounded-2xl p-3 space-y-2">
+                <div className="flex items-center justify-between gap-2 border-b border-orange-100 pb-1.5">
+                  <span className="text-xs font-black text-orange-900">🥉 3rd Batch Toppers</span>
+                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-orange-100 text-orange-900">
+                    {batchToppers3rd.length} Students
+                  </span>
+                </div>
+                <ul className="space-y-1">
+                  {batchToppers3rd.map((tEntry) => (
+                    <li key={tEntry.ref} className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-slate-800 truncate">{tEntry.name}</span>
+                      <span className="shrink-0 font-black text-[10px] px-1.5 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">
+                        {tEntry.track === "Vedic Maths" ? "Vedic" : "Abacus"} • {tEntry.level}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Every Participant Is a Champion Celebration Strip */}
+            <div className="bg-white/90 border border-amber-300 rounded-xl px-3.5 py-2.5 text-center text-xs text-slate-800 leading-relaxed">
+              <span className="font-black text-amber-900">✨ Every Participant Is a Champion: </span>
+              <span className="font-semibold">
+                Heartiest congratulations to all <strong>56 AAA learners</strong> — stepping onto the National stage and beating your own previous personal best is the true victory!
+              </span>
+            </div>
+
+            {/* Official AVAS / IIVA Awards & Recognition Strip */}
+            <div className="pt-2 border-t border-amber-200/80 space-y-2">
+              <div className="text-[11px] font-black uppercase tracking-wider text-amber-900">
+                🎖️ Official AVAS / IIVA Awards &amp; Recognition
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div className="bg-white border border-slate-200 rounded-xl p-3 space-y-1">
+                  <div className="text-xs font-black text-slate-900 flex items-center gap-1.5">
+                    <span aria-hidden="true">📜</span>
+                    <span>Participation Certificate</span>
+                  </div>
+                  <p className="text-[11px] font-semibold text-slate-600 leading-relaxed">
+                    All 56 participants receive a <strong>National Level Participation Certificate</strong> in hard copy.
+                  </p>
+                </div>
+
+                <div className="bg-white border border-teal-200 rounded-xl p-3 space-y-1">
+                  <div className="text-xs font-black text-teal-900 flex items-center gap-1.5">
+                    <span aria-hidden="true">🏅</span>
+                    <span>Franchise Batch Toppers</span>
+                  </div>
+                  <p className="text-[11px] font-semibold text-slate-600 leading-relaxed">
+                    <strong>Trophies / Medals</strong> &amp; <strong>Merit Certificates</strong> for respective level toppers across the franchise.
+                  </p>
+                </div>
+
+                <div className="bg-gradient-to-br from-amber-50 to-white border border-amber-400 rounded-xl p-3 space-y-1">
+                  <div className="text-xs font-black text-amber-900 flex items-center gap-1.5">
+                    <span aria-hidden="true">🏆</span>
+                    <span>National Champions</span>
+                  </div>
+                  <p className="text-[11px] font-semibold text-slate-700 leading-relaxed">
+                    <strong>₹3,100 Cash Prize</strong> per applicable category + special felicitation on <strong>22 Dec 2026</strong> in the presence of eminent dignitaries.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
 
           {disclosureState === "declared_consent_restricted" && (
             <div className="p-5 sm:p-6 bg-[#FFF9E6] border-2 border-dashed border-vibrant-dark/35 rounded-2xl text-center space-y-2">
