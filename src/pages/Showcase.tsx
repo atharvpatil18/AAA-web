@@ -496,21 +496,6 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
       colorTheme: "gold",
       mainCategory: "academy_level",
       academySubCategory: "abacus"
-    },
-    {
-      id: "gallery-anaya-pagar",
-      type: "competition",
-      title: t("showcaseItem14Title"),
-      studentName: "Anaya Pagar",
-      age: "9 Years",
-      grade: "Grade 4",
-      tag: t("showcaseTag14"),
-      achievementText: t("showcaseItem14Text"),
-      imageUrl: "/logo.png",
-      imageAlt: "Anaya Pagar holding State Mental Math Gold Medal",
-      colorTheme: "gold",
-      mainCategory: "national_state",
-      academySubCategory: "abacus"
     }
   ];
 
