@@ -869,6 +869,7 @@ export default function NewsEvents() {
               </div>
 
               <CelebrationVideoEmbed
+                localVideoUrl="/videos/iit-delhi-2026-celebration.mp4"
                 driveFileId="1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT"
                 driveViewUrl="https://drive.google.com/file/d/1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT/view?usp=drive_link"
                 title="IIVA AVAS 15th National Mathematics Day Celebration 2026"

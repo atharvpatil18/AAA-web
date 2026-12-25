@@ -159,6 +159,7 @@ export interface BlogCollageImage {
 }
 
 export interface BlogVideoEmbed {
+  localVideoUrl?: string;
   driveFileId: string;
   driveViewUrl: string;
   title: string;
