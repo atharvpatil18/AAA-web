@@ -6,6 +6,8 @@ import { CHAMPIONSHIP_CHAPTER_GLANCES } from "../data/blogChapterGlances";
 import { useLanguage } from "../lib/LanguageContext";
 
 import { validateSanitizedName, validateSanitizedMessage } from "../lib/securitySanitizer";
+import { trackIitDelhiEngagement } from "../lib/analytics";
+import CelebrationVideoEmbed from "../components/CelebrationVideoEmbed";
 import { ChevronDown, ChevronUp, ChevronRight, Compass, Sparkles, BookOpen, Layers, CheckCircle2, Eye, EyeOff, LayoutGrid, Plus, Minus } from "lucide-react";
 
 export default function BlogPostDetail() {
@@ -62,7 +64,7 @@ export default function BlogPostDetail() {
         const parsed: BlogPost[] = JSON.parse(stored);
         const hasAllInitial = INITIAL_BLOG_POSTS.every((initP) => parsed.some((p) => p.id === initP.id));
         const champUpdated = parsed.find(p => p.id === "blog-4")?.content.includes("Who Is This For");
-        if (hasAllInitial && champUpdated && parsed[0]?.id === "blog-0" && parsed[0]?.content.includes("[CLAIM_FREE_DEMO_BUTTON]")) {
+        if (hasAllInitial && champUpdated && parsed[0]?.id === "blog-5" && parsed[0]?.coverImage === "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg") {
           // Merge user comments from localStorage into allPosts
           allPosts = INITIAL_BLOG_POSTS.map(initP => {
             const cached = parsed.find(cp => cp.id === initP.id);
@@ -101,8 +103,11 @@ export default function BlogPostDetail() {
       if (metaDesc) {
         metaDesc.setAttribute("content", displayPost.excerpt);
       }
+      if (displayPost.id === "blog-5") {
+        trackIitDelhiEngagement("story_view", "blog_detail_page");
+      }
     }
-  }, [displayPost?.title, displayPost?.excerpt, language]);
+  }, [displayPost?.id, displayPost?.title, displayPost?.excerpt, language]);
 
   // Scroll Progress Bar listener
   useEffect(() => {
@@ -314,15 +319,57 @@ export default function BlogPostDetail() {
 
       {/* Main Content Area */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 space-y-10">
-        {/* Cover Image Banner with Crystal-Clear Aspect Ratio & Sharp Text Legibility */}
-        <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-950 flex flex-col items-center justify-center">
-          <img
-            src={displayPost.coverImage}
-            alt={displayPost.title}
-            className="w-full h-auto object-contain block"
-            loading="eager"
+        {/* Cover Image Banner: 4-Photo Full-Body Collage (exact 3:4 portrait aspect, zero cropping) */}
+        {displayPost.coverCollage && displayPost.coverCollage.length >= 4 ? (
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-950 p-2 sm:p-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+              {displayPost.coverCollage.slice(0, 4).map((photo, idx) => (
+                <figure
+                  key={idx}
+                  className="rounded-2xl overflow-hidden bg-slate-900 border border-slate-700/70 flex flex-col group"
+                >
+                  <div className="aspect-[3/4] w-full overflow-hidden bg-slate-900">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-300"
+                      loading={idx < 2 ? "eager" : "lazy"}
+                    />
+                  </div>
+                  {photo.caption && (
+                    <figcaption className="px-3.5 py-2.5 text-[11px] sm:text-xs font-bold text-slate-100 bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border-t border-slate-700/80 leading-snug">
+                      📸 {photo.caption}
+                    </figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-950 flex flex-col items-center justify-center">
+            <img
+              src={displayPost.coverImage}
+              alt={displayPost.title}
+              className="w-full h-auto object-contain block"
+              loading="eager"
+            />
+          </div>
+        )}
+
+        {/* Click-to-Load Celebration Video Embed (when configured on the post) */}
+        {displayPost.videoEmbed && (
+          <CelebrationVideoEmbed
+            driveFileId={displayPost.videoEmbed.driveFileId}
+            driveViewUrl={displayPost.videoEmbed.driveViewUrl}
+            title={displayPost.videoEmbed.title}
+            subtitle={displayPost.videoEmbed.subtitle}
+            posterUrl={displayPost.videoEmbed.posterUrl}
+            posterAlt={displayPost.videoEmbed.posterAlt}
+            collageImages={displayPost.videoEmbed.collageImages}
+            transcript={displayPost.videoEmbed.transcript}
+            onPlay={() => trackIitDelhiEngagement("video_play", "blog_detail_embed")}
           />
-        </div>
+        )}
 
         {/* Interactive "At-A-Glance" Directory: View all blog sections instantly without scrolling */}
         {(() => {

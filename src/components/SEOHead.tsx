@@ -125,6 +125,11 @@ const ROUTE_META_MAP: Record<string, RouteMeta> = {
     description: "Parenting guides, tips to overcome math phobia, benefits of mental arithmetic, and visual calculation research from Arnav Abacus Academy.",
     canonicalPath: "/blog",
   },
+  "/blog/wakad-to-iit-delhi-national-champions-2026": {
+    title: "From Wakad to IIT Delhi: AAA National Champions 2026",
+    description: "Arnav Abacus Academy, Wakad, Pune celebrates 4 awards for Arnav Nitin Patil, National Champion Manasvi Yogesh Bagul, 3 recognitions for Neha Patil & 15 Batch Toppers at IIT Delhi.",
+    canonicalPath: "/blog/wakad-to-iit-delhi-national-champions-2026",
+  },
   "/news": {
     title: "Academy News & Competition Alerts | Arnav Abacus Academy Pune",
     description: "Stay updated on upcoming mental math tournaments, state championship schedules, and student award ceremonies at Arnav Abacus Academy.",
@@ -226,6 +231,51 @@ export default function SEOHead() {
     }
     const cleanCanonical = `${SITE_ORIGIN}${meta.canonicalPath === "/" ? "/" : meta.canonicalPath}`;
     canonicalEl.setAttribute("href", cleanCanonical);
+
+    // 4b. Inject BlogPosting JSON-LD Schema for IIT Delhi Celebration 2026 story
+    const existingJsonLd = document.getElementById("aaa-dynamic-blog-jsonld");
+    if (existingJsonLd) existingJsonLd.remove();
+    if (pathname === "/blog/wakad-to-iit-delhi-national-champions-2026") {
+      const script = document.createElement("script");
+      script.id = "aaa-dynamic-blog-jsonld";
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: "From Wakad to IIT Delhi: A Proud National Achievement for Arnav Abacus Academy",
+        description: meta.description,
+        image: `${SITE_ORIGIN}/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg`,
+        datePublished: "2026-12-22",
+        dateModified: "2026-12-25",
+        author: {
+          "@type": "Person",
+          name: "Neha Patil",
+          jobTitle: "Founder & Academic Director",
+        },
+        publisher: {
+          "@type": "EducationalOrganization",
+          name: "Arnav Abacus Academy",
+          url: SITE_ORIGIN,
+          logo: {
+            "@type": "ImageObject",
+            url: `${SITE_ORIGIN}/logo.png`,
+          },
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Flat No. 3, 1st Floor, Adv. Balaji Sagar Bungalow, Opp. Creative Cameo, Near Park Street, Behind Wisdom World School, Wakad",
+            addressLocality: "Pune",
+            addressRegion: "Maharashtra",
+            postalCode: "411057",
+            addressCountry: "IN",
+          },
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": cleanCanonical,
+        },
+      });
+      document.head.appendChild(script);
+    }
 
     // 5. Track GA4 Page View on Route Transition
     trackPageView(pathname, meta.title);

@@ -152,6 +152,23 @@ export interface BlogReactions {
   helpful: number;
 }
 
+export interface BlogCollageImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface BlogVideoEmbed {
+  driveFileId: string;
+  driveViewUrl: string;
+  title: string;
+  subtitle?: string;
+  posterUrl?: string;
+  posterAlt?: string;
+  collageImages?: BlogCollageImage[];
+  transcript?: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -165,10 +182,12 @@ export interface BlogPost {
   };
   category: string;
   coverImage: string;
+  coverCollage?: BlogCollageImage[];
   readTime: string;
   publishedAt: string;
   tags: string[];
   featured?: boolean;
+  videoEmbed?: BlogVideoEmbed;
   poll?: BlogPoll;
   reactions: BlogReactions;
   comments: BlogComment[];

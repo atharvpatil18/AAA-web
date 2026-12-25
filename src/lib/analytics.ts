@@ -300,3 +300,19 @@ export const trackChampionshipEngagement = (params: {
     championship_id: "nlc_2026",
   });
 };
+
+/**
+ * IIT Delhi Celebration 2026 Engagement Tracking (Strictly Zero-PII)
+ */
+export const trackIitDelhiEngagement = (
+  action: "story_view" | "video_play" | "news_read_story_click" | "cta_click",
+  source: string
+) => {
+  if (shouldThrottle(`iit_delhi_${action}_${source}`, 1200)) return;
+
+  pushGtmEvent("iit_delhi_2026_engagement", {
+    event_action: action,
+    click_source: source,
+    event_id: "iit_delhi_nmd_2026",
+  });
+};

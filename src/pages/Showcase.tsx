@@ -7,7 +7,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useSearchParams, useLocation } from "react-router-dom";
 import { ArrowRight, ShieldCheck, ChevronDown, ChevronUp, X, Heart, Share2, Check, Trophy, BookOpen, Calendar } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { trackDemoClick, trackResultsPageView, trackChampionshipEngagement } from "../lib/analytics";
+import { trackDemoClick, trackResultsPageView, trackChampionshipEngagement, trackIitDelhiEngagement } from "../lib/analytics";
 import { useLanguage } from "../lib/LanguageContext";
 import { getSuccessStories, fetchSuccessStoriesFromCloud, getCloudUrl } from "../lib/successStories";
 import type { SuccessStory } from "../lib/successStories";
@@ -645,6 +645,14 @@ export default function Showcase({ defaultTab = "all" }: { defaultTab?: "all" | 
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <Link
+                    to="/blog/wakad-to-iit-delhi-national-champions-2026"
+                    onClick={() => trackIitDelhiEngagement("news_read_story_click", "showcase_honor_roll")}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-vibrant-orange text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-orange-600 transition-all"
+                  >
+                    <Trophy className="w-3.5 h-3.5" />
+                    <span>IIT Delhi Story & Video</span>
+                  </Link>
                   <Link
                     to={NATIONAL_CHAMPIONSHIP_2026.blogPath}
                     onClick={() =>

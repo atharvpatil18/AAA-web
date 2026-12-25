@@ -21,7 +21,7 @@ export default function Blog() {
         // Check if all initial posts exist in cache; if new posts added in INITIAL_BLOG_POSTS, refresh
         const hasAllInitial = INITIAL_BLOG_POSTS.every((initP) => parsed.some((p) => p.id === initP.id));
         const champUpdated = parsed.find(p => p.id === "blog-4")?.content.includes("Who Is This For");
-        if (!hasAllInitial || !champUpdated || parsed[0]?.id !== "blog-0" || !parsed[0]?.content.includes("[CLAIM_FREE_DEMO_BUTTON]")) {
+        if (!hasAllInitial || !champUpdated || parsed[0]?.id !== "blog-5" || parsed[0]?.coverImage !== "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg") {
           localStorage.setItem("aaa_blog_posts", JSON.stringify(INITIAL_BLOG_POSTS));
           setPosts(INITIAL_BLOG_POSTS);
         } else {

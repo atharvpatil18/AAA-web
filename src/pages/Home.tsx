@@ -52,7 +52,7 @@ import {
   Calendar,
   Play
 } from "lucide-react";
-import { trackDemoClick, trackWhatsAppClick, trackCounsellingBook, trackChampionshipEngagement } from "../lib/analytics";
+import { trackDemoClick, trackWhatsAppClick, trackCounsellingBook, trackChampionshipEngagement, trackIitDelhiEngagement } from "../lib/analytics";
 import {
   ChampionshipWinner,
   NATIONAL_CHAMPIONSHIP_2026,
@@ -267,6 +267,14 @@ export default function Home() {
                     <span>Watch Champion Video</span>
                   </button>
                 )}
+                <Link
+                  to="/blog/wakad-to-iit-delhi-national-champions-2026"
+                  onClick={() => trackIitDelhiEngagement("news_read_story_click", "home_announcement_strip")}
+                  className="shrink-0 inline-flex items-center gap-1.5 bg-vibrant-orange hover:bg-orange-600 text-white font-bold text-xs px-4 py-2 rounded-full border border-vibrant-dark shadow-xs transition-colors"
+                >
+                  <Trophy className="w-3.5 h-3.5" />
+                  <span>IIT Delhi Story & Video</span>
+                </Link>
                 <Link
                   to={NATIONAL_CHAMPIONSHIP_2026.newsPath}
                   onClick={() =>

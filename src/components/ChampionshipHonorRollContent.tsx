@@ -173,7 +173,7 @@ export default function ChampionshipHonorRollContent({
                   <span className="font-black text-amber-900">IIT Delhi Award Ceremony (22 Dec 2026): </span>
                   <span className="font-semibold text-slate-800">
                     National Champions <strong>Arnav Nitin Patil</strong> (Vedic Math &amp; Abacus Math) and{" "}
-                    <strong>Manasvi Yogesh Bagul</strong> (Abacus Math) will be honoured at IIT Delhi.
+                    <strong>Manasvi Yogesh Bagul</strong> (Abacus Math) were honoured at IIT Delhi.
                   </span>
                 </div>
               </div>

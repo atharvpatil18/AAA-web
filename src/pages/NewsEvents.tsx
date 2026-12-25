@@ -5,13 +5,14 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Phone, ArrowRight, Smartphone, Compass, Sparkles, BookOpen, Star, ChevronDown, ChevronUp, Mail, MessageSquare, Trophy } from "lucide-react";
+import { Calendar, Phone, ArrowRight, Smartphone, Compass, Sparkles, BookOpen, Star, ChevronDown, ChevronUp, Mail, MessageSquare, Trophy, Play, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { trackDemoClick, trackChampionshipEngagement } from "../lib/analytics";
+import { trackDemoClick, trackChampionshipEngagement, trackIitDelhiEngagement } from "../lib/analytics";
 import { useLanguage } from "../lib/LanguageContext";
 import ShareButton from "../components/ShareButton";
 import { NATIONAL_CHAMPIONSHIP_2026, hasVerifiedChampionshipResults } from "../data/championship2026Data";
 import ChampionshipHonorRollContent from "../components/ChampionshipHonorRollContent";
+import CelebrationVideoEmbed from "../components/CelebrationVideoEmbed";
 
 interface NewsItem {
   id: string;
@@ -30,6 +31,7 @@ export default function NewsEvents() {
   const [expandedEvents, setExpandedEvents] = useState<Record<string, boolean>>({});
   const [showResultsModal, setShowResultsModal] = useState(false);
   const [showNlcResultsModal, setShowNlcResultsModal] = useState(false);
+  const [showIitDelhiVideoModal, setShowIitDelhiVideoModal] = useState(false);
   const isNlcResultsDeclared = hasVerifiedChampionshipResults();
   const nlcModalRef = useRef<HTMLDivElement | null>(null);
   const nlcCloseBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -113,6 +115,22 @@ export default function NewsEvents() {
   }, []);
 
   const newsData: NewsItem[] = [
+    {
+      id: "news-iit-delhi-2026",
+      title: "From Wakad to IIT Delhi: A Proud National Achievement for Arnav Abacus Academy",
+      date: "22 December 2026",
+      category: "competition",
+      tag: "🏆 IIT Delhi National Honours",
+      summary: "At the IIVA AVAS 15th National Mathematics Day Celebration 2026 at Dogra Hall, IIT Delhi (graced by Chief Guest Dr Kiran Bedi, IPS (Retd.)), AAA celebrated 4 Championship Awards for Arnav Nitin Patil, National Champion Manasvi Yogesh Bagul, 3 recognitions for Founder & Director Neha Patil, and 15 Batch Toppers across India.",
+      details: [
+        "👑 Arnav Nitin Patil — 4 Championship Awards (National & State Champion in Abacus SR-3 & Vedic Maths JVM-1) | 4 Trophies & ₹10,400 Total Cash Awards.",
+        "🏆 Manasvi Yogesh Bagul — National Champion, Abacus Mathematics (SR-2) | Trophy & ₹3,100 Cash Award.",
+        "✨ Neha Patil (Founder & Director) — 3 Recognitions: Top 2% IIVA Global Championship 2026, Franchise Excellence Award & Emerging Educator Award.",
+        "🌟 15 Batch Toppers recognised across the IIVA franchise network in India — trophies, medals & certificates dispatched to AAA Wakad for local presentation."
+      ],
+      colorTheme: "gold",
+      imageUrl: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg"
+    },
     {
       id: NATIONAL_CHAMPIONSHIP_2026.anchorId,
       title: t("nlc2026Title"),
@@ -441,6 +459,37 @@ export default function NewsEvents() {
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </button>
 
+                    {item.id === "news-iit-delhi-2026" && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            trackIitDelhiEngagement("video_play", "news_events_card");
+                            setShowIitDelhiVideoModal(true);
+                          }}
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-vibrant-orange text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] active:translate-y-0.5 active:shadow-none hover:bg-orange-600 transition-all cursor-pointer"
+                        >
+                          <Play className="w-4 h-4 fill-white" />
+                          <span>Watch Video</span>
+                        </button>
+                        <Link
+                          to="/blog/wakad-to-iit-delhi-national-champions-2026"
+                          onClick={() => trackIitDelhiEngagement("news_read_story_click", "news_events_card")}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-900 text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] active:translate-y-0.5 active:shadow-none hover:bg-slate-800 transition-all"
+                        >
+                          <BookOpen className="w-3.5 h-3.5 text-vibrant-gold" />
+                          <span>Read Full Story</span>
+                        </Link>
+                        <Link
+                          to={NATIONAL_CHAMPIONSHIP_2026.showcasePath}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-vibrant-gold text-vibrant-dark border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] active:translate-y-0.5 active:shadow-none hover:bg-amber-400 transition-all"
+                        >
+                          <Trophy className="w-3.5 h-3.5 text-vibrant-dark" />
+                          <span>Honor Roll</span>
+                        </Link>
+                      </>
+                    )}
+
                     {item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId && (
                       <>
                         <button
@@ -477,6 +526,14 @@ export default function NewsEvents() {
                           <BookOpen className="w-3.5 h-3.5 text-vibrant-gold" />
                           <span>{t("nlc2026ReadBlogBtn")}</span>
                         </Link>
+                        <Link
+                          to="/blog/wakad-to-iit-delhi-national-champions-2026"
+                          onClick={() => trackIitDelhiEngagement("news_read_story_click", "news_nlc_card")}
+                          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-vibrant-orange text-white border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] active:translate-y-0.5 active:shadow-none hover:bg-orange-600 transition-all"
+                        >
+                          <Trophy className="w-3.5 h-3.5" />
+                          <span>IIT Delhi Story & Video</span>
+                        </Link>
                       </>
                     )}
 
@@ -491,13 +548,15 @@ export default function NewsEvents() {
                     )}
 
                     <ShareButton
-                      title={item.title}
+                      title={item.id === "news-iit-delhi-2026" ? "From Wakad to IIT Delhi — One Dream, Endless Pride!" : item.title}
                       text={
-                        item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId && isNlcResultsDeclared
-                          ? "🏆 Congratulations to our National Champions & all 56 achievers of Arnav Abacus Academy, Wakad, Pune! National Level Abacus & Vedic Maths Championship 2026 Results are out: Arnav Nitin Patil (Double National Champion — Abacus SR-3 & Vedic Math JVM-1) and Manasvi Yogesh Bagul (National Champion — Abacus SR-2) invited to IIT Delhi (22 Dec 2026), with 37/56 scoring 100%! Check the official AAA Honor Roll:"
+                        item.id === "news-iit-delhi-2026"
+                          ? "🏆 4 Championship Awards for Arnav Nitin Patil (₹10,400) • National Champion Manasvi Yogesh Bagul (₹3,100) • 3 Recognitions for Founder Neha Patil • 15 Batch Toppers across India! Watch the IIT Delhi celebration video & read the full story:"
+                          : item.id === NATIONAL_CHAMPIONSHIP_2026.anchorId && isNlcResultsDeclared
+                          ? "🏆 Congratulations to our National Champions & all 56 achievers of Arnav Abacus Academy, Wakad, Pune! National Level Abacus & Vedic Maths Championship 2026 Results are out: Arnav Nitin Patil (Double National Champion — Abacus SR-3 & Vedic Math JVM-1) and Manasvi Yogesh Bagul (National Champion — Abacus SR-2) honoured at IIT Delhi (22 Dec 2026), with 37/56 scoring 100%! Check the official AAA Honor Roll:"
                           : item.summary
                       }
-                      url={`/news#${item.id}`}
+                      url={item.id === "news-iit-delhi-2026" ? "https://arnavabacusacademy-web.vercel.app/blog/wakad-to-iit-delhi-national-champions-2026" : `/news#${item.id}`}
                       size="sm"
                     />
 
@@ -762,6 +821,84 @@ export default function NewsEvents() {
                   className="w-full sm:w-auto bg-vibrant-orange text-white font-black text-xs px-6 py-3 rounded-xl border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] active:translate-y-0.5 active:shadow-none hover:bg-orange-600 transition-all text-center inline-flex items-center justify-center gap-2"
                 >
                   <span>{t("viewFullShowcase")}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* IIT Delhi Celebration 2026 Video Modal */}
+      <AnimatePresence>
+        {showIitDelhiVideoModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="iit-delhi-video-modal-title"
+            className="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+            onClick={() => setShowIitDelhiVideoModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.94, y: 16 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.94, y: 16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-[#FFFDF9] border-4 border-vibrant-dark rounded-[32px] shadow-[12px_12px_0_0_#1A2E35] max-w-3xl w-full p-4 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto"
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <span className="text-[10px] font-black text-vibrant-gold bg-slate-900 border border-vibrant-gold/30 px-3 py-1 rounded-full uppercase tracking-wider inline-block">
+                    🏆 22 December 2026 • Dogra Hall, IIT Delhi
+                  </span>
+                  <h2 id="iit-delhi-video-modal-title" className="font-display font-black text-lg sm:text-xl text-vibrant-dark mt-1.5">
+                    From Wakad to IIT Delhi — Celebration Highlights
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Close IIT Delhi celebration video modal"
+                  onClick={() => setShowIitDelhiVideoModal(false)}
+                  className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-vibrant-dark text-vibrant-dark font-black text-xs transition-colors shrink-0 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <CelebrationVideoEmbed
+                driveFileId="1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT"
+                driveViewUrl="https://drive.google.com/file/d/1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT/view?usp=drive_link"
+                title="IIVA AVAS 15th National Mathematics Day Celebration 2026"
+                subtitle="Official Event Highlights • Arnav Abacus Academy, Wakad, Pune"
+                posterUrl="/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg"
+                posterAlt="AAA Founder & Director Neha Patil with State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil and National Champion Manasvi Yogesh Bagul at IIT Delhi"
+                collageImages={[
+                  { src: "/images/iit-delhi-2026/arnav-kiran-bedi-v2.jpg", alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil with Dr Kiran Bedi and Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS" },
+                  { src: "/images/iit-delhi-2026/arnav-champion-v2.jpg", alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil receiving trophy from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS" },
+                  { src: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg", alt: "AAA Founder & Director Neha Patil with Manasvi Yogesh Bagul and Arnav Nitin Patil holding trophies" },
+                  { src: "/images/iit-delhi-2026/manasvi-champion-v2.jpg", alt: "Manasvi Yogesh Bagul receiving National Champion trophy from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS" }
+                ]}
+                transcript="Highlights from the IIVA AVAS 15th National Mathematics Day Celebration at Dogra Hall, IIT Delhi, graced by Chief Guest Dr Kiran Bedi, IPS (Retd.), honouring Arnav Nitin Patil (4 Championship Awards, ₹10,400), Manasvi Yogesh Bagul (National Champion SR-2, ₹3,100), and Founder & Director Neha Patil (3 Recognitions)."
+                compact
+              />
+
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t-2 border-dashed border-vibrant-dark/20">
+                <Link
+                  to="/blog/wakad-to-iit-delhi-national-champions-2026"
+                  onClick={() => setShowIitDelhiVideoModal(false)}
+                  className="text-xs font-black text-vibrant-dark underline hover:text-vibrant-orange"
+                >
+                  Read the full IIT Delhi story →
+                </Link>
+                <Link
+                  to="/contact"
+                  onClick={() => setShowIitDelhiVideoModal(false)}
+                  className="w-full sm:w-auto bg-vibrant-orange text-white font-black text-xs px-5 py-2.5 rounded-xl border-2 border-vibrant-dark shadow-[2px_2px_0_0_#1A2E35] hover:bg-orange-600 transition-all text-center inline-flex items-center justify-center gap-2"
+                >
+                  <span>Book Free Assessment</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

@@ -8,6 +8,207 @@ import {
 
 export const INITIAL_BLOG_POSTS: BlogPost[] = [
   {
+    id: "blog-5",
+    slug: "wakad-to-iit-delhi-national-champions-2026",
+    title: "From Wakad to IIT Delhi: A Proud National Achievement for Arnav Abacus Academy",
+    excerpt: "Arnav Abacus Academy, Wakad, Pune celebrates 4 Championship Awards for Arnav Nitin Patil, National Champion Manasvi Yogesh Bagul, 3 Founder recognitions for Neha Patil, and 15 Batch Toppers at IIT Delhi.",
+    category: "Brain Development",
+    coverImage: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg",
+    coverCollage: [
+      {
+        src: "/images/iit-delhi-2026/arnav-kiran-bedi-v2.jpg",
+        alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil honoured by Chief Guest Dr Kiran Bedi, IPS (Retd.) and Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS at IIT Delhi",
+        caption: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil with Chief Guest Dr Kiran Bedi, IPS (Retd.) & Mr. Rajesh Gupta (Chairman & MD of IIVA AVAS)"
+      },
+      {
+        src: "/images/iit-delhi-2026/arnav-champion-v2.jpg",
+        alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil receiving trophy from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS at IIT Delhi",
+        caption: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil with Mr. Rajesh Gupta (Chairman & MD of IIVA AVAS)"
+      },
+      {
+        src: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg",
+        alt: "AAA Founder & Director Neha Patil with National Champion Manasvi Yogesh Bagul and State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil holding trophies at IIT Delhi",
+        caption: "AAA Founder & Director Neha Patil with National Champion Manasvi & State & National Champion 2026 - Abacus & Vedic Math Arnav"
+      },
+      {
+        src: "/images/iit-delhi-2026/manasvi-champion-v2.jpg",
+        alt: "National Champion Manasvi Yogesh Bagul receiving trophy and certificate from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS at IIT Delhi",
+        caption: "National Champion – Abacus Mathematics (SR-2) Manasvi Yogesh Bagul with Mr. Rajesh Gupta (Chairman & MD of IIVA AVAS)"
+      }
+    ],
+    readTime: "6 min read",
+    publishedAt: "December 22, 2026",
+    tags: [
+      "IIT Delhi 2026",
+      "Arnav Abacus Academy Wakad",
+      "National Abacus Champion",
+      "Vedic Maths Pune",
+      "IIVA AVAS",
+      "Neha Patil"
+    ],
+    featured: true,
+    videoEmbed: {
+      driveFileId: "1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT",
+      driveViewUrl: "https://drive.google.com/file/d/1vNShNFEfgdwjFzxMiROtbSoTYLhMooLT/view?usp=drive_link",
+      title: "From Wakad to IIT Delhi — IIVA AVAS 15th National Mathematics Day Celebration 2026",
+      subtitle: "Dogra Hall, IIT Delhi • 22 December 2026 • Official Event Highlights",
+      posterUrl: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg",
+      posterAlt: "AAA Founder & Director Neha Patil with State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil and National Champion Manasvi Yogesh Bagul at IIT Delhi",
+      collageImages: [
+        {
+          src: "/images/iit-delhi-2026/arnav-kiran-bedi-v2.jpg",
+          alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil with Dr Kiran Bedi and Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS"
+        },
+        {
+          src: "/images/iit-delhi-2026/arnav-champion-v2.jpg",
+          alt: "State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil receiving trophy from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS"
+        },
+        {
+          src: "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg",
+          alt: "AAA Founder & Director Neha Patil with Manasvi Yogesh Bagul and Arnav Nitin Patil holding trophies"
+        },
+        {
+          src: "/images/iit-delhi-2026/manasvi-champion-v2.jpg",
+          alt: "Manasvi Yogesh Bagul receiving National Champion trophy from Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS"
+        }
+      ],
+      transcript: "Highlights from the IIVA AVAS 15th National Mathematics Day Celebration held on 22 December 2026 at Dogra Hall, IIT Delhi, graced by Chief Guest Dr Kiran Bedi, IPS (Retd.). Features the felicitation of Arnav Nitin Patil (4 Championship Awards: National & State Champion in Abacus SR-3 and Vedic Mathematics JVM-1), Manasvi Yogesh Bagul (National Champion – Abacus Mathematics SR-2), and Neha Patil, Founder & Director of Arnav Abacus Academy (Top 2% – IIVA Global Championship 2026, Franchise Excellence Award, and Emerging Educator Award)."
+    },
+    author: {
+      name: "Neha Patil",
+      role: "Founder & Director of Arnav Abacus Academy",
+      avatar: "🏆"
+    },
+    reactions: {
+      insightful: 112,
+      mindBlowing: 96,
+      inspiring: 184,
+      helpful: 108
+    },
+    content: `
+**22 December 2026 | Dogra Hall, IIT Delhi, New Delhi**
+
+| Key Milestone | Recognition at IIT Delhi (22 Dec 2026) |
+| :--- | :--- |
+| **👑 State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil** | 4 Championship Awards • 4 Trophies • ₹10,400 Total Cash Awards |
+| **🏆 Manasvi Yogesh Bagul** | National Champion – Abacus Mathematics (SR-2) • Trophy & ₹3,100 Cash Award |
+| **✨ AAA Founder & Director Neha Patil** | 3 Recognitions: Top 2% Global • Franchise Excellence • Emerging Educator |
+| **🌟 15 Batch Toppers** | Recognised across the IIVA franchise network in India (awards dispatched to Wakad) |
+
+A journey that began with learning, practice and determination in Wakad, Pune, reached a proud milestone at IIT Delhi!
+
+Arnav Abacus Academy (AAA), Wakad, Pune, is delighted to share the achievements and recognitions received by its students and Founder & Director at the **IIVA AVAS 15th National Mathematics Day Celebration 2026**, held on 22 December 2026 at Dogra Hall, IIT Delhi.
+
+The celebration brought together students, educators and achievers to recognise excellence in Abacus and Vedic Mathematics. The occasion was graced by Chief Guest **Dr Kiran Bedi, IPS (Retd.)**, India's first woman IPS officer and former Lieutenant Governor of Puducherry.
+
+For Arnav Abacus Academy, this was more than an award ceremony. It was a memorable recognition of the hard work of our students, the encouragement of parents and the dedication behind every learning journey.
+
+---
+
+### 👑 A Moment of Pride: Four Championship Awards for Arnav Patil
+
+One of the most memorable highlights of the celebration was the recognition of **State & National Champion 2026 - Abacus & Vedic Math Arnav Nitin Patil**, who achieved the distinction of becoming both a State Champion and a National Champion in Abacus and Vedic Mathematics.
+
+- **National Champion – Abacus Mathematics (SR-3)**: Trophy and ₹3,100 cash award.
+- **National Champion – Vedic Mathematics (JVM-1)**: Trophy and ₹3,100 cash award.
+- **State Champion – Abacus Mathematics (SR-3)**: Trophy and ₹2,100 cash award.
+- **State Champion – Vedic Mathematics (JVM-1)**: Trophy and ₹2,100 cash award.
+
+His achievement represents **4 Championship Awards | 4 Trophies | ₹10,400 in Total Cash Awards**.
+
+A particularly special moment took place during the celebration when Arnav was invited to pick a chit from the names of National Champions. In an unexpected and delightful coincidence, the chit he picked carried his own name! **Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS**, and the team congratulated him, making it a memorable moment for Arnav and his family.
+
+Arnav's journey reminds us that every achievement is built through consistent effort, regular practice, guidance and the willingness to keep improving.
+
+---
+
+### 🏆 Another National Champion: Congratulations, Manasvi Bagul!
+
+Arnav Abacus Academy also proudly celebrates the achievement of **Manasvi Yogesh Bagul**, who was recognised as:
+
+**National Champion – Abacus Mathematics (SR-2)**
+
+Manasvi received a trophy and a ₹3,100 cash award during the felicitation ceremony.
+
+Her achievement is another wonderful example of what children can accomplish through focus, dedication, regular practice and encouragement.
+
+We extend our heartfelt congratulations to Manasvi and her parents for this proud milestone. Read more about her and all 56 participating students on our [Championship 2026 Honor Roll](/showcase#championship-2026-honor-roll).
+
+---
+
+### ✨ Three Prestigious Recognitions for Neha Patil, Founder & Director of AAA
+
+The celebration was equally special for **[AAA Founder & Director Neha Patil](/mentor)**, who received three recognitions:
+
+1. **Top 2% – IIVA Global Championship 2026**
+2. **Franchise Excellence Award**
+3. **Emerging Educator Award**
+
+These recognitions acknowledge her journey as an educator, her commitment to the academy and her continued efforts towards supporting children's mathematical learning and development.
+
+The Emerging Educator Award was a particularly proud recognition, presented by Shri Anjani Kumar Goenka, Founder & Chairman of GD Goenka Group, along with **Mr. Rajesh Gupta, Chairman & MD of IIVA AVAS**, in the presence of Chief Guest Dr Kiran Bedi, as per the event details shared with the academy.
+
+For Neha, these recognitions are not just personal milestones. They are motivation to keep improving teaching practices, strengthening student development and creating meaningful learning experiences for every child.
+
+---
+
+### 🌟 Celebrating 15 Batch Toppers Across the IIVA Franchise Network
+
+The achievements extend beyond the stage at IIT Delhi.
+
+Trophies, medals and hard-copy certificates for **15 Batch Toppers recognised across the IIVA franchise network in India** have been dispatched to Arnav Abacus Academy, Wakad, Pune.
+
+We look forward to celebrating these achievers and presenting their awards once the materials arrive at the academy. Every topper represents a learning journey worth appreciating.
+
+You can also read the full preparation story behind all 56 learners in our earlier feature: [Beyond Medals and Marks: 56 Students, 15 Levels, One Journey of Mathematical Growth](/blog/national-level-abacus-vedic-maths-championship-2026).
+
+---
+
+### 🧠 The Learning Journey Behind Every Achievement
+
+At Arnav Abacus Academy, we believe that mathematics is much more than solving calculations quickly. Guided by the **AAA Learning Model™** (*Inspire → Explore → Understand → Practice → Apply → Reflect*), we help children build skills and habits that support their overall learning journey:
+
+- **Concentration & Sustained Attention**: Building calm, focused sitting habits away from digital distraction.
+- **Calculation Speed & Accuracy**: Mastering base-10 complements, Soroban mechanics and Vedic sutras.
+- **Memory & Visualisation**: Strengthening working memory and mental storage through structured practice.
+- **Logical Thinking & Problem-Solving**: Approaching multi-step school and Olympiad problems with clarity.
+- **Confidence & Independent Learning**: Turning math hesitation into self-belief and initiative.
+- **Discipline, Consistency & Perseverance**: Learning to improve steadily from one's own previous performance.
+
+We believe that medals and trophies are wonderful milestones, but the skills, confidence and learning habits children develop along the way are equally valuable.
+
+---
+
+### 🙏 Our Gratitude
+
+Achievements like these are never the result of one person's effort alone. We sincerely thank:
+
+- **Our students**, for their dedication, discipline and determination.
+- **Our parents**, for their trust, encouragement and continuous support.
+- **IIVA AVAS**, for creating opportunities to recognise and celebrate mathematical excellence.
+- **Our well-wishers and supporters**, for being part of the Arnav Abacus Academy journey.
+
+We congratulate Arnav and Manasvi on their achievements and celebrate Neha Patil's recognitions with pride.
+
+---
+
+### 🚀 Looking Ahead: Building Brighter Minds
+
+> "Mathematics is the medium; developing confident, independent and thoughtful learners is the mission."
+
+This milestone strengthens our commitment to make mathematics an enjoyable, meaningful and confidence-building learning experience for children across Wakad and Pune.
+
+Explore our [Abacus Mathematics](/programs/abacus), [Vedic Mathematics](/programs/vedic-maths), [Mental Mathematics](/programs/mental-maths), and [IPM & Olympiad](/programs/ipm-olympiad) programmes to discover how structured learning, individual attention and consistent practice can help your child grow.
+
+**Visit us in Wakad, Pune:** Flat No. 3, 1st Floor, Adv. Balaji Sagar Bungalow, Opp. Creative Cameo, Near Park Street, Behind Wisdom World School, Wakad, Pune 411057.
+
+*More than Math... We Build Brighter Minds!*
+
+[CLAIM_FREE_DEMO_BUTTON]
+    `,
+    comments: []
+  },
+  {
     id: "blog-0",
     slug: "why-arnav-abacus-academy-exists-building-future-ready-children",
     title: "Why Arnav Abacus Academy Exists: Building Future-Ready Children, Not Just Fast Calculators",
@@ -17,7 +218,7 @@ export const INITIAL_BLOG_POSTS: BlogPost[] = [
     readTime: "6 min read",
     publishedAt: "July 31, 2026",
     tags: ["Abacus Wakad", "Child Brain Development", "Parenting", "Vedic Math Pune"],
-    featured: true,
+    featured: false,
     author: {
       name: "Neha Patil",
       role: "Founder & Director of Arnav Abacus Academy",
