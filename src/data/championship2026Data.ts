@@ -210,7 +210,7 @@ export const NATIONAL_CHAMPIONSHIP_2026: NationalChampionship2026Config = {
   mockBenchmarkNote:
     "Approximately 40% of participating students solved 100 questions with 100% accuracy in under 20 minutes during mock-paper practice.",
   felicitationNote:
-    "IIT Delhi Award Ceremony (22 Dec 2026): National Champions Arnav Nitin Patil (Vedic Math & Abacus Math) and Manasvi Yogesh Bagul (Abacus Math) will be honoured at IIT Delhi. Across all 56 AAA exam entries: 37 scored 100% (31/50 Abacus • 6/6 Vedic Maths), 5 scored 99%, 8 scored 98%, and 1 each scored 97%, 96%, 95%, 94%, 88%, and 80%. 15 AAA Batch Toppers (8 First, 4 Second, 3 Third) announced by AVAS on 10 December 2026.",
+    "IIT Delhi Award Ceremony (22 Dec 2026): National Champions Arnav Nitin Patil (Vedic Math & Abacus Math) and Manasvi Yogesh Bagul (Abacus Math) were honoured at IIT Delhi. Across all 56 AAA exam entries: 37 scored 100% (31/50 Abacus • 6/6 Vedic Maths), 5 scored 99%, 8 scored 98%, and 1 each scored 97%, 96%, 95%, 94%, 88%, and 80%. 15 AAA Batch Toppers (8 First, 4 Second, 3 Third) announced by AVAS on 10 December 2026.",
   officialPortalUrl: "https://abacus-vedicmaths.com/nlc-2026/",
   blogSlug: "national-level-abacus-vedic-maths-championship-2026",
   blogPath: "/blog/national-level-abacus-vedic-maths-championship-2026",

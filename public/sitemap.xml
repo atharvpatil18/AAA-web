@@ -91,6 +91,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://arnavabacusacademy-web.vercel.app/blog/wakad-to-iit-delhi-national-champions-2026</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://arnavabacusacademy-web.vercel.app/blog/national-level-abacus-vedic-maths-championship-2026</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
