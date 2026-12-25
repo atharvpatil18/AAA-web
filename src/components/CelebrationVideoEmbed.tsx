@@ -19,6 +19,7 @@ export interface CelebrationCollageImage {
 }
 
 export interface CelebrationVideoEmbedProps {
+  localVideoUrl?: string;
   driveFileId: string;
   driveViewUrl: string;
   title: string;
@@ -41,6 +42,7 @@ const DEFAULT_SHARE_CAPTION =
   "🏆 From Wakad to IIT Delhi — One Dream, Endless Pride!\n\n4 Championship Awards for Arnav Nitin Patil (₹10,400) • National Champion Manasvi Yogesh Bagul (₹3,100) • 3 Recognitions for Founder Neha Patil • 15 Batch Toppers across India!\n\nGraced by Chief Guest Dr Kiran Bedi, IPS (Retd.) at Dogra Hall, IIT Delhi.\n\nWatch the celebration video & read the full story:";
 
 export default function CelebrationVideoEmbed({
+  localVideoUrl,
   driveFileId,
   driveViewUrl,
   title,
@@ -178,6 +180,23 @@ export default function CelebrationVideoEmbed({
               </span>
             </div>
           </button>
+        ) : localVideoUrl ? (
+          <video
+            src={localVideoUrl}
+            poster={posterUrl}
+            controls
+            autoPlay
+            playsInline
+            preload="metadata"
+            aria-label={title}
+            className="w-full h-full object-contain bg-black"
+          >
+            Your browser does not support HTML5 video.{" "}
+            <a href={driveViewUrl} target="_blank" rel="noopener noreferrer" className="underline text-amber-300">
+              Watch on Google Drive
+            </a>
+            .
+          </video>
         ) : (
           <iframe
             src={embedUrl}

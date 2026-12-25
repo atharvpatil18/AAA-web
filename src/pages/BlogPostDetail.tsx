@@ -64,7 +64,7 @@ export default function BlogPostDetail() {
         const parsed: BlogPost[] = JSON.parse(stored);
         const hasAllInitial = INITIAL_BLOG_POSTS.every((initP) => parsed.some((p) => p.id === initP.id));
         const champUpdated = parsed.find(p => p.id === "blog-4")?.content.includes("Who Is This For");
-        if (hasAllInitial && champUpdated && parsed[0]?.id === "blog-5" && parsed[0]?.coverImage === "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg") {
+        if (hasAllInitial && champUpdated && parsed[0]?.id === "blog-5" && parsed[0]?.coverImage === "/images/iit-delhi-2026/neha-manasvi-arnav-v2.jpg" && Boolean(parsed[0]?.videoEmbed?.localVideoUrl)) {
           // Merge user comments from localStorage into allPosts
           allPosts = INITIAL_BLOG_POSTS.map(initP => {
             const cached = parsed.find(cp => cp.id === initP.id);
@@ -359,6 +359,7 @@ export default function BlogPostDetail() {
         {/* Click-to-Load Celebration Video Embed (when configured on the post) */}
         {displayPost.videoEmbed && (
           <CelebrationVideoEmbed
+            localVideoUrl={displayPost.videoEmbed.localVideoUrl}
             driveFileId={displayPost.videoEmbed.driveFileId}
             driveViewUrl={displayPost.videoEmbed.driveViewUrl}
             title={displayPost.videoEmbed.title}
